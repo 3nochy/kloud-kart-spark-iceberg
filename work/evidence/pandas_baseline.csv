@@ -1,0 +1,3 @@
+run_at_utc,scale,attempt,seconds,last_sampled_peak_mib,exit_code,oom_killed,events_loaded,order_lines_loaded,last_message
+2026-12-16T17:43Z,0.02,1,68,1528,0,false,2165073,106023,wrote 74 promotions to work/baseline_report.csv in 66s
+2026-12-16T17:45Z,0.04,1,53,1971,137,true,unknown,unknown,reading 9198 files from data/scale_0_04/clickstream
