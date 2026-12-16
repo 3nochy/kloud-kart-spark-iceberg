@@ -1,0 +1,19 @@
+event memory of dev, 2026-12-16 17:58 UTC, pandas 2.2.3
+peak before loading: 114 MiB
+peak after reading 9,198 files: 693 MiB
+peak after joining them: 1,359 MiB
+
+2,165,073 events: 78 MiB on disk, 1,157 MiB in memory, 560 bytes per event
+  event_ts       object                 264.3 MiB
+  session_id     object                 119.1 MiB
+  event_id       object                 118.0 MiB
+  device         object                 116.4 MiB
+  referrer       object                 115.0 MiB
+  event_type     object                 114.2 MiB
+  city           object                 112.9 MiB
+  app_version    object                  77.7 MiB
+  order_id       object                  53.0 MiB
+  product_id     float64                 16.5 MiB
+  customer_id    float64                 16.5 MiB
+  price_pesewas  float64                 16.5 MiB
+  price_ghs      float64                 16.5 MiB

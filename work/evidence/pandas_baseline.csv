@@ -1,3 +1,13 @@
 run_at_utc,scale,attempt,seconds,last_sampled_peak_mib,exit_code,oom_killed,events_loaded,order_lines_loaded,last_message
 2026-12-16T17:43Z,0.02,1,68,1528,0,false,2165073,106023,wrote 74 promotions to work/baseline_report.csv in 66s
 2026-12-16T17:45Z,0.04,1,53,1971,137,true,unknown,unknown,reading 9198 files from data/scale_0_04/clickstream
+2026-12-16T17:46Z,0.03,1,71,1842,137,true,unknown,unknown,reading 9199 files from data/scale_0_03/clickstream
+2026-12-16T17:48Z,0.025,1,67,1828,0,false,2701380,133211,wrote 74 promotions to work/baseline_report.csv in 65s
+2026-12-16T17:50Z,0.0275,1,54,1964,0,false,2970515,146387,wrote 74 promotions to work/baseline_report.csv in 53s
+2026-12-16T17:51Z,1,1,39,2104,137,true,unknown,unknown,reading 9229 files from data/history/clickstream
+2026-12-16T17:52Z,0.0275,2,52,1964,0,false,2970515,146387,wrote 74 promotions to work/baseline_report.csv in 50s
+2026-12-16T17:53Z,0.0275,3,56,1949,0,false,2970515,146387,wrote 74 promotions to work/baseline_report.csv in 54s
+2026-12-16T17:54Z,0.03,2,64,1880,137,true,unknown,unknown,reading 9199 files from data/scale_0_03/clickstream
+2026-12-16T17:55Z,0.03,3,65,1938,137,true,unknown,unknown,reading 9199 files from data/scale_0_03/clickstream
+2026-12-16T17:56Z,1,2,42,2089,137,true,unknown,unknown,reading 9229 files from data/history/clickstream
+2026-12-16T17:57Z,1,3,42,2103,137,true,unknown,unknown,reading 9229 files from data/history/clickstream
