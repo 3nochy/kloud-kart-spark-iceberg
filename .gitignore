@@ -1,1 +1,28 @@
+# Secrets: only the blank template is committed
 .env
+.env.*
+!.env.example
+
+# Generated history and table files: rebuilt from the cohort name, never committed
+*.parquet
+
+# Python and notebooks
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Archives
+*.zip
+*.tar.gz
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Course material, kept locally
+lab_brief.md
