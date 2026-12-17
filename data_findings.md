@@ -2,7 +2,7 @@
 
 ## Summary
 
-The raw exports hold 107,923,378 shopper events and 5,310,290 order lines for 1 October 2024 to 30 September 2026. They load without errors, but 13 problems would distort or slow down the promotion results.
+The raw exports hold 107,923,388 shopper events and 5,310,290 order lines for 1 October 2024 to 30 September 2026. They load without errors, but 13 problems would distort or slow down the promotion results.
 
 Adding up the orders exactly as exported gives GHS 450.9 million of revenue inside the promotion windows. The corrected figure is GHS 462.4 million. The totals differ by only 2.5%, but **43 of the 74 promotions are wrong**: Black Friday 2025 is GHS 18.6 million too high, while FS2601C is GHS 7.4 million too low. The errors pull in opposite directions, so the total looks believable.
 
@@ -10,22 +10,22 @@ Revenue here means quantity × unit price − discount, in the promotion's categ
 
 ## Reconciliation
 
-The curated tables are not built yet. The "expected" rows are the counts the pipeline must reproduce.
+These counts come from the first full rebuild, and the pipeline repeats the checks on every run (`rebuild_first_run.txt`). Raw rows are counted from file headers, and removed copies are counted from the raw data, so neither depends on the cleaning code.
 
 | Stage | Rows | Delta | Reason |
 |---|---|---|---|
 | Events, raw: old platform | 35,338,244 | | |
 | Events, raw: new platform | 72,585,144 | | |
-| Events, raw: total | 107,923,378 | | |
+| Events, raw: total | 107,923,388 | | |
 | Resent events | | −429,495 | Exact copies, same event id (F-07) |
-| **Events, expected in curated table** | **107,493,883** | | |
+| **Events, in curated table** | **107,493,893** | | |
 | Order lines, raw | 5,310,290 | | |
 | Repeated November 2025 lines | | −220,811 | Older copy dropped, newer copy kept (F-02) |
-| **Order lines, expected in curated table** | **5,089,479** | | |
+| **Order lines, in curated table** | **5,089,479** | | |
 | Corrections, raw | 1,891 | | |
 | Repeated corrections | | −2 | Exact copies (F-06) |
 | Corrections with no matching order | | −5 | Rejected and reported (F-06) |
-| **Corrections to apply** | **1,884** | | |
+| **Corrections applied** | **1,884** | | |
 
 As an independent check, the 5,109,890 purchase events become 5,089,479 once copies are removed. That equals the number of order lines exactly. All 2,894,210 orders have a purchase event, and no purchase event lacks an order.
 
@@ -38,7 +38,7 @@ As an independent check, the 5,109,890 purchase events become 5,089,479 once cop
 - **Scale:** 724,621 orders.
 - **Effect on the client's number:** Promotion revenue is GHS 52.4 million too low across 43 promotions. The worst, FS2602A, loses 35.8%. Sales would look weaker than they were.
 - **What I did about it:** Rule: subtract one hour from app orders recorded from 01:00 on 1 March 2025, in exports up to 2 May 2026. With the rule applied, no order is left with a gap (`verify_findings.txt`).
-- **Residual risk:** The cause is unknown, so the fault could return. The pipeline should compare order and purchase times on every run.
+- **Residual risk:** The cause is unknown, so the fault could return. The pipeline compares order and purchase times on every run, and stops if any order is more than two minutes from its purchase.
 
 ### F-02: November 2025 orders are exported twice — Severity: High
 

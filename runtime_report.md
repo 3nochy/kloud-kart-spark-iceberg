@@ -17,6 +17,14 @@
 
 ## Results
 
+### Rebuilding the full history
+
+| Scenario | Runs | Median | p95 | Worst | Target met? |
+|---|---|---|---|---|---|
+| First full rebuild, Spark's default settings | 1 | 23 min 21 s | – | 23 min 21 s | **No**, the target is 20 min |
+
+Cleaning and writing the events took 16 min 7 s of this, and reconciling the counts 3 min 27 s (`work/evidence/rebuild_first_run.txt`). The run took place in the `spark` service, fixed at 4 CPUs and 6 GB of memory. The time is the job's own, from its first log entry to publishing.
+
 ### Where the analyst's script fails
 
 | Scenario | Runs | Median | p95 | Worst | Target met? |

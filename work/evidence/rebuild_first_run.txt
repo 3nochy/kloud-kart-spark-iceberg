@@ -1,0 +1,12 @@
+2026-12-16 19:05:03,931 INFO rebuild-20261216T190503Z started history
+2026-12-16 19:05:23,549 INFO 9,257 files match their expected columns
+2026-12-16 19:06:25,131 INFO order lines drafted
+2026-12-16 19:06:55,462 INFO corrections: 1884 to apply, 5 rejected
+2026-12-16 19:23:02,360 INFO events drafted
+2026-12-16 19:24:42,786 INFO drafts pass the row and price checks
+2026-12-16 19:28:09,962 INFO events: raw less resent copies: expected 107,493,893, found 107,493,893, ok
+2026-12-16 19:28:09,964 INFO order lines: raw less repeated copies: expected 5,089,479, found 5,089,479, ok
+2026-12-16 19:28:09,964 INFO corrections: raw less repeats and rejected: expected 1,884, found 1,884, ok
+2026-12-16 19:28:09,964 INFO purchase events match order lines: expected 5,089,479, found 5,089,479, ok
+2026-12-16 19:28:09,964 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-16 19:28:20,731 INFO rebuild-20261216T190503Z published 1401s
