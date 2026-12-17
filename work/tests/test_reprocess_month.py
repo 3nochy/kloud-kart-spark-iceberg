@@ -85,6 +85,9 @@ def test_an_order_and_its_purchase_can_straddle_midnight_on_the_first(lake, expo
     just_before = datetime(2026, 5, 31, 23, 59, 40)
     write_parquet(export / "clickstream/ingest_date=2026-06-05/part-0.parquet",
                   NEW_EVENT_COLUMNS, purchase("KK-3", just_before, platform="new"))
+    june_view = purchase("other", datetime(2026, 6, 5, 9, 0), platform="new")[0]
+    write_parquet(export / "clickstream/ingest_date=2026-06-05/part-1.parquet",
+                  NEW_EVENT_COLUMNS, [june_view])
     moved = {"order_ts": datetime(2026, 6, 1, 0, 0, 20)}
     for folder, day in (("export_date=2026-07-02", 2), ("export_date=2026-07-05", 5)):
         write_june_orders(export, folder, datetime(2026, 7, day, 2, 15), "returned", **moved)

@@ -25,6 +25,18 @@
 
 Cleaning and writing the events took 16 min 7 s of this, and reconciling the counts 3 min 27 s (`work/evidence/rebuild_first_run.txt`). The run took place in the `spark` service, fixed at 4 CPUs and 6 GB of memory. The time is the job's own, from its first log entry to publishing.
 
+### Reprocessing one month
+
+| Scenario | Runs | Median | p95 | Worst | Target met? |
+|---|---|---|---|---|---|
+| March 2026, has Finance's corrections | 3 | 142 s | – | 149 s | Yes, the target is 180 s |
+| August 2025, about 96 small files a day | 3 | 164 s | – | 172 s | Yes |
+| December 2025, the most order lines | 3 | 156 s | – | 156 s | Yes |
+
+These are the job's own times, from its first log entry to publishing. Starting and stopping Spark adds 10 to 15 seconds. Counted from command to exit, August's worst run took 187 s and missed the target, so the margin is thin.
+
+After these runs, every column of every row in the three months was identical to what the full rebuild had produced, and the rows of all other months were unchanged in number (`work/evidence/reprocess_month.txt`).
+
 ### Where the analyst's script fails
 
 | Scenario | Runs | Median | p95 | Worst | Target met? |

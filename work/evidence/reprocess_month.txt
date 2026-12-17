@@ -1,0 +1,207 @@
+2026-12-17 08:10:54,798 INFO month-20261217T081054Z started history 2026-03
+2026-12-17 08:11:08,731 INFO 9,257 files match their expected columns
+2026-12-17 08:11:48,865 INFO order lines drafted, 1,884 corrections applied
+2026-12-17 08:12:45,782 INFO events drafted
+2026-12-17 08:13:23,464 INFO events: raw less resent copies: expected 4,951,418, found 4,951,418, ok
+2026-12-17 08:13:23,465 INFO order lines: raw less repeated copies: expected 233,853, found 233,853, ok
+2026-12-17 08:13:23,465 INFO corrections applied: expected 1,884, found 1,884, ok
+2026-12-17 08:13:23,465 INFO purchase events match order lines: expected 233,853, found 233,853, ok
+2026-12-17 08:13:23,465 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 08:13:23,465 INFO events in other months: expected 102,542,475, found 102,542,475, ok
+2026-12-17 08:13:23,465 INFO order lines in other months: expected 4,855,626, found 4,855,626, ok
+2026-12-17 08:13:24,066 INFO month-20261217T081054Z published 149s
+2026-03 run 1: exit 0, 162s from command to exit
+2026-12-17 08:13:37,207 INFO month-20261217T081337Z started history 2026-03
+2026-12-17 08:13:50,917 INFO 9,257 files match their expected columns
+2026-12-17 08:14:31,130 INFO order lines drafted, 1,884 corrections applied
+2026-12-17 08:15:25,983 INFO events drafted
+2026-12-17 08:15:54,652 INFO events: raw less resent copies: expected 4,951,418, found 4,951,418, ok
+2026-12-17 08:15:54,652 INFO order lines: raw less repeated copies: expected 233,853, found 233,853, ok
+2026-12-17 08:15:54,653 INFO corrections applied: expected 1,884, found 1,884, ok
+2026-12-17 08:15:54,653 INFO purchase events match order lines: expected 233,853, found 233,853, ok
+2026-12-17 08:15:54,653 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 08:15:54,653 INFO events in other months: expected 102,542,475, found 102,542,475, ok
+2026-12-17 08:15:54,653 INFO order lines in other months: expected 4,855,626, found 4,855,626, ok
+2026-12-17 08:15:55,247 INFO month-20261217T081337Z published 138s
+2026-03 run 2: exit 0, 151s from command to exit
+2026-12-17 08:16:07,804 INFO month-20261217T081607Z started history 2026-03
+2026-12-17 08:16:21,398 INFO 9,257 files match their expected columns
+2026-12-17 08:16:59,872 INFO order lines drafted, 1,884 corrections applied
+2026-12-17 08:17:56,049 INFO events drafted
+2026-12-17 08:18:29,270 INFO events: raw less resent copies: expected 4,951,418, found 4,951,418, ok
+2026-12-17 08:18:29,271 INFO order lines: raw less repeated copies: expected 233,853, found 233,853, ok
+2026-12-17 08:18:29,271 INFO corrections applied: expected 1,884, found 1,884, ok
+2026-12-17 08:18:29,271 INFO purchase events match order lines: expected 233,853, found 233,853, ok
+2026-12-17 08:18:29,271 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 08:18:29,271 INFO events in other months: expected 102,542,475, found 102,542,475, ok
+2026-12-17 08:18:29,271 INFO order lines in other months: expected 4,855,626, found 4,855,626, ok
+2026-12-17 08:18:29,888 INFO month-20261217T081607Z published 142s
+2026-03 run 3: exit 0, 155s from command to exit
+2026-12-17 08:18:44,356 INFO month-20261217T081844Z started history 2025-08
+2026-12-17 08:18:59,829 INFO 9,257 files match their expected columns
+2026-12-17 08:19:50,087 INFO order lines drafted, 0 corrections applied
+2026-12-17 08:20:55,584 INFO events drafted
+2026-12-17 08:21:27,891 INFO events: raw less resent copies: expected 4,302,035, found 4,302,035, ok
+2026-12-17 08:21:27,891 INFO order lines: raw less repeated copies: expected 203,609, found 203,609, ok
+2026-12-17 08:21:27,891 INFO corrections applied: expected 0, found 0, ok
+2026-12-17 08:21:27,891 INFO purchase events match order lines: expected 203,609, found 203,609, ok
+2026-12-17 08:21:27,892 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 08:21:27,892 INFO events in other months: expected 103,191,858, found 103,191,858, ok
+2026-12-17 08:21:27,892 INFO order lines in other months: expected 4,885,870, found 4,885,870, ok
+2026-12-17 08:21:28,470 INFO month-20261217T081844Z published 164s
+2025-08 run 1: exit 0, 179s from command to exit
+2026-12-17 08:21:44,651 INFO month-20261217T082144Z started history 2025-08
+2026-12-17 08:22:02,229 INFO 9,257 files match their expected columns
+2026-12-17 08:22:45,098 INFO order lines drafted, 0 corrections applied
+2026-12-17 08:23:51,982 INFO events drafted
+2026-12-17 08:24:35,562 INFO events: raw less resent copies: expected 4,302,035, found 4,302,035, ok
+2026-12-17 08:24:35,563 INFO order lines: raw less repeated copies: expected 203,609, found 203,609, ok
+2026-12-17 08:24:35,563 INFO corrections applied: expected 0, found 0, ok
+2026-12-17 08:24:35,563 INFO purchase events match order lines: expected 203,609, found 203,609, ok
+2026-12-17 08:24:35,563 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 08:24:35,563 INFO events in other months: expected 103,191,858, found 103,191,858, ok
+2026-12-17 08:24:35,563 INFO order lines in other months: expected 4,885,870, found 4,885,870, ok
+2026-12-17 08:24:36,212 INFO month-20261217T082144Z published 172s
+2025-08 run 2: exit 0, 187s from command to exit
+2026-12-17 08:24:49,201 INFO month-20261217T082449Z started history 2025-08
+2026-12-17 08:25:03,587 INFO 9,257 files match their expected columns
+2026-12-17 08:25:45,429 INFO order lines drafted, 0 corrections applied
+2026-12-17 08:26:48,816 INFO events drafted
+2026-12-17 08:27:21,837 INFO events: raw less resent copies: expected 4,302,035, found 4,302,035, ok
+2026-12-17 08:27:21,838 INFO order lines: raw less repeated copies: expected 203,609, found 203,609, ok
+2026-12-17 08:27:21,838 INFO corrections applied: expected 0, found 0, ok
+2026-12-17 08:27:21,838 INFO purchase events match order lines: expected 203,609, found 203,609, ok
+2026-12-17 08:27:21,838 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 08:27:21,839 INFO events in other months: expected 103,191,858, found 103,191,858, ok
+2026-12-17 08:27:21,839 INFO order lines in other months: expected 4,885,870, found 4,885,870, ok
+2026-12-17 08:27:22,389 INFO month-20261217T082449Z published 153s
+2025-08 run 3: exit 0, 167s from command to exit
+2026-12-17 08:27:35,456 INFO month-20261217T082735Z started history 2025-12
+2026-12-17 08:27:49,350 INFO 9,257 files match their expected columns
+2026-12-17 08:28:23,668 INFO order lines drafted, 0 corrections applied
+2026-12-17 08:29:34,988 INFO events drafted
+2026-12-17 08:30:06,400 INFO events: raw less resent copies: expected 6,785,351, found 6,785,351, ok
+2026-12-17 08:30:06,401 INFO order lines: raw less repeated copies: expected 321,352, found 321,352, ok
+2026-12-17 08:30:06,401 INFO corrections applied: expected 0, found 0, ok
+2026-12-17 08:30:06,401 INFO purchase events match order lines: expected 321,352, found 321,352, ok
+2026-12-17 08:30:06,401 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 08:30:06,401 INFO events in other months: expected 100,708,542, found 100,708,542, ok
+2026-12-17 08:30:06,401 INFO order lines in other months: expected 4,768,127, found 4,768,127, ok
+2026-12-17 08:30:06,979 INFO month-20261217T082735Z published 152s
+2025-12 run 1: exit 0, 164s from command to exit
+2026-12-17 08:30:20,410 INFO month-20261217T083020Z started history 2025-12
+2026-12-17 08:30:35,395 INFO 9,257 files match their expected columns
+2026-12-17 08:31:11,171 INFO order lines drafted, 0 corrections applied
+2026-12-17 08:32:21,719 INFO events drafted
+2026-12-17 08:32:55,686 INFO events: raw less resent copies: expected 6,785,351, found 6,785,351, ok
+2026-12-17 08:32:55,686 INFO order lines: raw less repeated copies: expected 321,352, found 321,352, ok
+2026-12-17 08:32:55,686 INFO corrections applied: expected 0, found 0, ok
+2026-12-17 08:32:55,686 INFO purchase events match order lines: expected 321,352, found 321,352, ok
+2026-12-17 08:32:55,687 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 08:32:55,687 INFO events in other months: expected 100,708,542, found 100,708,542, ok
+2026-12-17 08:32:55,687 INFO order lines in other months: expected 4,768,127, found 4,768,127, ok
+2026-12-17 08:32:56,362 INFO month-20261217T083020Z published 156s
+2025-12 run 2: exit 0, 170s from command to exit
+2026-12-17 08:33:10,006 INFO month-20261217T083310Z started history 2025-12
+2026-12-17 08:33:24,480 INFO 9,257 files match their expected columns
+2026-12-17 08:34:00,072 INFO order lines drafted, 0 corrections applied
+2026-12-17 08:35:12,097 INFO events drafted
+2026-12-17 08:35:44,777 INFO events: raw less resent copies: expected 6,785,351, found 6,785,351, ok
+2026-12-17 08:35:44,777 INFO order lines: raw less repeated copies: expected 321,352, found 321,352, ok
+2026-12-17 08:35:44,777 INFO corrections applied: expected 0, found 0, ok
+2026-12-17 08:35:44,777 INFO purchase events match order lines: expected 321,352, found 321,352, ok
+2026-12-17 08:35:44,778 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 08:35:44,778 INFO events in other months: expected 100,708,542, found 100,708,542, ok
+2026-12-17 08:35:44,778 INFO order lines in other months: expected 4,768,127, found 4,768,127, ok
+2026-12-17 08:35:45,565 INFO month-20261217T083310Z published 156s
+2025-12 run 3: exit 0, 169s from command to exit
+Traceback (most recent call last):
+  File "/home/jovyan/work/benchmarks/compare_month.py", line 51, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/jovyan/work/benchmarks/compare_month.py", line 40, in main
+    earlier = fingerprint(spark, table, time, arguments.month, version)
+  File "/home/jovyan/work/benchmarks/compare_month.py", line 23, in fingerprint
+    return tuple(rows.agg(F.count("*"), F.sum(row_hash)).first())
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 964, in first
+    return self.head()
+           ~~~~~~~~~^^
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 959, in head
+    rs = self.head(1)
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 961, in head
+    return self.take(n)
+           ~~~~~~~~~^^^
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 460, in take
+    return self.limit(num).collect()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 443, in collect
+    sock_info = self._jdf.collectToPython()
+  File "/usr/local/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+        answer, self.gateway_client, self.target_id, self.name)
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.IllegalArgumentException: Time travel option `snapshot-id` is no longer supported, use Spark built-in `versionAsOf` instead
+Traceback (most recent call last):
+  File "/home/jovyan/work/benchmarks/compare_month.py", line 51, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/jovyan/work/benchmarks/compare_month.py", line 40, in main
+    earlier = fingerprint(spark, table, time, arguments.month, version)
+  File "/home/jovyan/work/benchmarks/compare_month.py", line 23, in fingerprint
+    return tuple(rows.agg(F.count("*"), F.sum(row_hash)).first())
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 964, in first
+    return self.head()
+           ~~~~~~~~~^^
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 959, in head
+    rs = self.head(1)
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 961, in head
+    return self.take(n)
+           ~~~~~~~~~^^^
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 460, in take
+    return self.limit(num).collect()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 443, in collect
+    sock_info = self._jdf.collectToPython()
+  File "/usr/local/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+        answer, self.gateway_client, self.target_id, self.name)
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.IllegalArgumentException: Time travel option `snapshot-id` is no longer supported, use Spark built-in `versionAsOf` instead
+Traceback (most recent call last):
+  File "/home/jovyan/work/benchmarks/compare_month.py", line 51, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/jovyan/work/benchmarks/compare_month.py", line 40, in main
+    earlier = fingerprint(spark, table, time, arguments.month, version)
+  File "/home/jovyan/work/benchmarks/compare_month.py", line 23, in fingerprint
+    return tuple(rows.agg(F.count("*"), F.sum(row_hash)).first())
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 964, in first
+    return self.head()
+           ~~~~~~~~~^^
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 959, in head
+    rs = self.head(1)
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 961, in head
+    return self.take(n)
+           ~~~~~~~~~^^^
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 460, in take
+    return self.limit(num).collect()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/classic/dataframe.py", line 443, in collect
+    sock_info = self._jdf.collectToPython()
+  File "/usr/local/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+        answer, self.gateway_client, self.target_id, self.name)
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.IllegalArgumentException: Time travel option `snapshot-id` is no longer supported, use Spark built-in `versionAsOf` instead
+2026-03 lake.curated.events: version 5226554226126789789 has 4,951,418 rows, published has 4,951,418 rows, identical
+2026-03 lake.curated.order_lines: version 6976410912884931294 has 233,853 rows, published has 233,853 rows, identical
+2025-08 lake.curated.events: version 5226554226126789789 has 4,302,035 rows, published has 4,302,035 rows, identical
+2025-08 lake.curated.order_lines: version 6976410912884931294 has 203,609 rows, published has 203,609 rows, identical
+2025-12 lake.curated.events: version 5226554226126789789 has 6,785,351 rows, published has 6,785,351 rows, identical
+2025-12 lake.curated.order_lines: version 6976410912884931294 has 321,352 rows, published has 321,352 rows, identical
