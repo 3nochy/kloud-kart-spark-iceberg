@@ -9,6 +9,7 @@ CATALOG = "lake"
 DRAFT = "draft"
 EVENTS, ORDER_LINES = "events", "order_lines"
 PRODUCTS, PROMOTIONS = "products", "promotions"
+PROMOTION_PERFORMANCE = "promotion_performance"
 REJECTED_ROWS, RECONCILIATION, RUN_LOG = "rejected_rows", "reconciliation", "run_log"
 
 # Events and order lines are stored by month, so one month can be replaced alone.
@@ -33,6 +34,26 @@ DEFINITIONS = {
     PROMOTIONS: """(
         promo_code STRING, promo_name STRING, category STRING, hero_product_id INT,
         discount_pct INT, starts_at_local TIMESTAMP_NTZ, ends_at_local TIMESTAMP_NTZ
+    ) USING iceberg""",
+    PROMOTION_PERFORMANCE: """(
+        promo_code STRING, promo_name STRING, category STRING, discount_pct INT,
+        starts_at_local TIMESTAMP_NTZ, ends_at_local TIMESTAMP_NTZ,
+        comparison_days ARRAY<DATE>,
+        views BIGINT, ordinary_views DECIMAL(16, 2),
+        views_lift DECIMAL(16, 2), views_lift_pct DECIMAL(10, 1),
+        cart_adds BIGINT, ordinary_cart_adds DECIMAL(16, 2),
+        cart_adds_lift DECIMAL(16, 2), cart_adds_lift_pct DECIMAL(10, 1),
+        purchases BIGINT, ordinary_purchases DECIMAL(16, 2),
+        purchases_lift DECIMAL(16, 2), purchases_lift_pct DECIMAL(10, 1),
+        orders BIGINT, ordinary_orders DECIMAL(16, 2),
+        orders_lift DECIMAL(16, 2), orders_lift_pct DECIMAL(10, 1),
+        revenue_ghs DECIMAL(16, 2), ordinary_revenue_ghs DECIMAL(16, 2),
+        revenue_ghs_lift DECIMAL(16, 2), revenue_ghs_lift_pct DECIMAL(10, 1),
+        retail_orders BIGINT, ordinary_retail_orders DECIMAL(16, 2),
+        retail_orders_lift DECIMAL(16, 2), retail_orders_lift_pct DECIMAL(10, 1),
+        retail_revenue_ghs DECIMAL(16, 2), ordinary_retail_revenue_ghs DECIMAL(16, 2),
+        retail_revenue_ghs_lift DECIMAL(16, 2), retail_revenue_ghs_lift_pct DECIMAL(10, 1),
+        discount_given_ghs DECIMAL(16, 2), pending_revenue_ghs DECIMAL(16, 2)
     ) USING iceberg""",
     REJECTED_ROWS: """(
         source STRING, reason STRING, raw_row STRING, run_id STRING

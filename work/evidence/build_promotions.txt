@@ -1,0 +1,5 @@
+2026-12-17 09:13:05,249 INFO promotions-20261217T091305Z started curated
+2026-12-17 09:14:46,890 INFO one row per promotion: expected 74, found 74, ok
+2026-12-17 09:14:46,890 INFO promotion revenue in pesewas: expected 46,241,540,178, found 46,241,540,178, ok
+2026-12-17 09:14:46,890 INFO promotions without a comparable day: expected 0, found 0, ok
+2026-12-17 09:14:50,329 INFO promotions-20261217T091305Z published 105s
