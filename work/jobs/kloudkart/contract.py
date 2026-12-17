@@ -65,12 +65,14 @@ ORDER_RULES = {
 class ContractError(Exception):
     """The data differs from what the pipeline was built for."""
 
+    outcome = ", nothing was published"
+
     def __init__(self, subject: str, problems: list[str]):
         self.problems = problems
         shown = "\n".join(f"  - {problem}" for problem in problems[:PROBLEMS_SHOWN])
         hidden = len(problems) - PROBLEMS_SHOWN
         more = f"\n  ... and {hidden:,} more" if hidden > 0 else ""
-        super().__init__(f"{subject}: {len(problems):,} problem(s), nothing was published\n"
+        super().__init__(f"{subject}: {len(problems):,} problem(s){self.outcome}\n"
                          f"{shown}{more}")
 
 
@@ -206,24 +208,28 @@ def check_rows(table: str, frame: DataFrame, rules: dict[str, str]) -> None:
 
 
 def check_prices(table: str, frame: DataFrame, products: DataFrame, price: str,
-                 time: str) -> None:
-    """Stop if a month's typical price is far from the catalogue, as a unit change would be."""
+                 batch: str) -> None:
+    """Stop if a batch's typical price is far from the catalogue, as a unit change would be.
+
+    Batches are as small as the data allows. Within a whole month, the correct
+    rows could outnumber those of one changed export and hide it.
+    """
     list_prices = F.broadcast(products.select("product_id", "list_price_ghs"))
     ratio = F.expr(f"CAST({price} AS DOUBLE) / CAST(list_price_ghs AS DOUBLE)")
-    months = (frame.join(list_prices, "product_id")
-              .groupBy(F.date_format(time, "yyyy-MM").alias("month"))
-              .agg(F.percentile_approx(ratio, 0.5).alias("typical_ratio"))
-              .filter(~F.col("typical_ratio").between(LOWEST_PRICE_RATIO, HIGHEST_PRICE_RATIO))
-              .orderBy("month").collect())
-    if months:
+    batches = (frame.join(list_prices, "product_id")
+               .groupBy(F.expr(batch).alias("batch"))
+               .agg(F.percentile_approx(ratio, 0.5).alias("typical_ratio"))
+               .filter(~F.col("typical_ratio").between(LOWEST_PRICE_RATIO, HIGHEST_PRICE_RATIO))
+               .orderBy("batch").collect())
+    if batches:
         raise ContractError(f"Prices of {table}", [
-            f"{row.month}: typical price is {row.typical_ratio:.2f} times the catalogue price"
-            for row in months])
+            f"{row.batch}: typical price is {row.typical_ratio:.2f} times the catalogue price"
+            for row in batches])
 
 
 def check_cleaned(order_lines: DataFrame, events: DataFrame, products: DataFrame) -> None:
     """Every check on cleaned rows, for a whole history or a single month."""
     check_rows("order_lines", order_lines, ORDER_RULES)
     check_rows("events", events, EVENT_RULES)
-    check_prices("order_lines", order_lines, products, "unit_price_ghs", "order_ts")
-    check_prices("events", events, products, "price_ghs", "event_ts")
+    check_prices("order_lines", order_lines, products, "unit_price_ghs", "export_date")
+    check_prices("events", events, products, "price_ghs", "to_date(event_ts)")

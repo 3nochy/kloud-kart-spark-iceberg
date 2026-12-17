@@ -14,7 +14,7 @@ from pyspark.sql import DataFrame, SparkSession
 
 from kloudkart import cleaning, contract, sources
 from kloudkart.contract import RawExport
-from kloudkart.corrections import count_applied, describe_rejected, merge_with_audit_tags
+from kloudkart.corrections import count_applied, describe_rejected, merge_for_audit
 from kloudkart.reconcile import Check, count_extra_copies, count_orders_far_from_purchase
 from kloudkart.runs import logger, record_checks, recorded_run, run_command
 from kloudkart.tables import (EVENTS, ORDER_LINES, PRODUCTS, PROMOTIONS, REJECTED_ROWS, Lake,
@@ -74,7 +74,7 @@ def rebuild(lake: Lake, data: Path, run_id: str) -> None:
     applicable, rejected = applicable.cache(), rejected.cache()
     rejected_count = rejected.count()
     logger.info("corrections: %s to apply, %s rejected", applicable.count(), rejected_count)
-    merge_with_audit_tags(lake, applicable)
+    audit_versions = merge_for_audit(lake, applicable)
     draft_events(lake, data, products)
 
     contract.check_cleaned(lake.read_draft(ORDER_LINES), lake.read_draft(EVENTS), products)
@@ -87,6 +87,8 @@ def rebuild(lake: Lake, data: Path, run_id: str) -> None:
     replace_all(describe_rejected(rejected, run_id), lake.name(REJECTED_ROWS))
     lake.publish_draft(ORDER_LINES)
     lake.publish_draft(EVENTS)
+    for tag, version in audit_versions.items():
+        lake.tag(ORDER_LINES, tag, version)
 
 
 def run(spark: SparkSession, data: Path, namespace: str) -> None:

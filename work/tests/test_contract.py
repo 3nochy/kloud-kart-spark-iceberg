@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 
 import pyarrow as pa
@@ -86,10 +86,10 @@ def test_a_long_list_of_problems_is_shortened():
 ORDER_LINE = {"order_id": "KK-1", "line_no": 1, "order_ts": datetime(2026, 1, 5, 9, 0),
               "customer_id": 7, "product_id": 1, "category": "Fashion", "quantity": 1,
               "unit_price_ghs": Decimal("100.00"), "discount_ghs": Decimal("0.00"),
-              "status": "delivered", "channel": "web"}
+              "status": "delivered", "channel": "web", "export_date": date(2026, 2, 2)}
 ORDER_LINE_SCHEMA = """order_id STRING, line_no INT, order_ts TIMESTAMP_NTZ, customer_id BIGINT,
     product_id INT, category STRING, quantity INT, unit_price_ghs DECIMAL(12, 2),
-    discount_ghs DECIMAL(12, 2), status STRING, channel STRING"""
+    discount_ghs DECIMAL(12, 2), status STRING, channel STRING, export_date DATE"""
 EVENT = {"event_id": "E1", "session_id": "S1", "event_ts": datetime(2026, 1, 5, 9, 0),
          "event_type": "page_view", "category": "Fashion", "price_ghs": Decimal("1.00"),
          "order_id": None}
@@ -139,15 +139,17 @@ def test_good_rows_pass(spark):
                         contract.ORDER_RULES)
 
 
-def test_a_month_in_the_wrong_unit_stops_the_run(spark, products):
-    february = {"order_ts": datetime(2026, 2, 5, 9, 0), "unit_price_ghs": Decimal("10000.00")}
-    lines = spark.createDataFrame([ORDER_LINE, ORDER_LINE | february], ORDER_LINE_SCHEMA)
+def test_an_export_in_the_wrong_unit_stops_the_run_even_if_the_month_is_mostly_correct(
+        spark, products):
+    in_pesewas = {"export_date": date(2026, 2, 9), "unit_price_ghs": Decimal("10000.00")}
+    lines = spark.createDataFrame([ORDER_LINE] * 5 + [ORDER_LINE | in_pesewas], ORDER_LINE_SCHEMA)
     with pytest.raises(ContractError) as error:
-        contract.check_prices("order_lines", lines, products, "unit_price_ghs", "order_ts")
-    assert error.value.problems == ["2026-02: typical price is 100.00 times the catalogue price"]
+        contract.check_prices("order_lines", lines, products, "unit_price_ghs", "export_date")
+    assert error.value.problems == [
+        "2026-02-09: typical price is 100.00 times the catalogue price"]
 
 
 def test_ordinary_discounted_prices_pass(spark, products):
     sale = ORDER_LINE | {"unit_price_ghs": Decimal("60.00")}
     contract.check_prices("order_lines", spark.createDataFrame([sale], ORDER_LINE_SCHEMA),
-                          products, "unit_price_ghs", "order_ts")
+                          products, "unit_price_ghs", "export_date")

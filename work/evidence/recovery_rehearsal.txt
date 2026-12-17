@@ -1,0 +1,172 @@
+Rehearsal on the trial tables (2% dev copy), 2026-12-17 09:38 UTC. Not the instructor's drill.
+
+$ spark-submit recover.py status --namespace trial
+2026-12-17 09:39:22,131 INFO run rebuild-20261216T185755Z (dev): published
+2026-12-17 09:39:22,132 INFO order_lines: 101,727 rows, version 4970796730875348319 published 2026-12-16 19:00:34 UTC
+2026-12-17 09:39:22,132 INFO events: 2,156,831 rows, version 5826068024531461050 published 2026-12-16 19:00:34 UTC
+2026-12-17 09:39:22,132 INFO products: 1,200 rows, version 1452272316590314909 published 2026-12-16 19:00:31 UTC
+2026-12-17 09:39:22,132 INFO promotions: 74 rows, version 2221259941906586327 published 2026-12-16 19:00:31 UTC
+2026-12-17 09:39:22,132 INFO rejected_rows: 5 rows, version 5449922278195416648 published 2026-12-16 19:00:34 UTC
+2026-12-17 09:39:22,132 INFO nothing needs attention
+exit code 0
+
+$ spark-submit rebuild_history.py --data /home/jovyan/data/dev --namespace trial   (killed while writing events)
+2026-12-17 09:39:39,057 INFO rebuild-20261217T093939Z started dev
+2026-12-17 09:39:55,932 INFO 9,226 files match their expected columns
+2026-12-17 09:40:08,121 INFO order lines drafted
+2026-12-17 09:40:22,122 INFO corrections: 28 to apply, 5 rejected
+killed with SIGKILL at 09:41:53 UTC with 3 event files on disk, exit code 137
+
+$ spark-submit recover.py status --namespace trial
+2026-12-17 09:42:34,699 INFO run rebuild-20261216T185755Z (dev): published
+2026-12-17 09:42:34,700 INFO run rebuild-20261217T093939Z (dev): started
+2026-12-17 09:42:34,700 INFO order_lines: 101,727 rows, version 4970796730875348319 published 2026-12-16 19:00:34 UTC
+2026-12-17 09:42:34,700 INFO events: 2,156,831 rows, version 5826068024531461050 published 2026-12-16 19:00:34 UTC
+2026-12-17 09:42:34,700 INFO products: 1,200 rows, version 1452272316590314909 published 2026-12-16 19:00:31 UTC
+2026-12-17 09:42:34,700 INFO promotions: 74 rows, version 2221259941906586327 published 2026-12-16 19:00:31 UTC
+2026-12-17 09:42:34,700 INFO rejected_rows: 5 rows, version 5449922278195416648 published 2026-12-16 19:00:34 UTC
+2026-12-17 09:42:34,700 ERROR Needs attention: 3 problem(s), nothing was published
+  - rebuild-20261217T093939Z did not finish, readers saw none of it
+  - events has leftovers: 1 draft, 9 unfinished file(s)
+  - order_lines has leftovers: 1 draft, 2 unpublished version(s)
+exit code 1
+
+(The status message wrongly ended in "nothing was published" at this point. Reworded before the next step.)
+
+Content readers see after the kill:
+order_lines: 101,727 rows, fingerprint of every column of every row -985241686532736760722
+events: 2,156,831 rows, fingerprint of every column of every row -16292234777481298284355
+
+$ spark-submit recover.py clean --namespace trial
+2026-12-17 09:43:50,145 INFO events: draft dropped
+2026-12-17 09:43:58,918 INFO events: 9 unfinished file(s) removed
+2026-12-17 09:43:59,148 INFO order_lines: draft dropped
+2026-12-17 09:44:10,621 INFO order_lines: 2 unpublished version(s) removed
+2026-12-17 09:44:16,448 INFO rebuild-20261217T093939Z abandoned leftovers removed
+2026-12-17 09:44:27,192 INFO run rebuild-20261216T185755Z (dev): published
+2026-12-17 09:44:27,193 INFO run rebuild-20261217T093939Z (dev): abandoned
+2026-12-17 09:44:27,193 INFO order_lines: 101,727 rows, version 4970796730875348319 published 2026-12-16 19:00:34 UTC
+2026-12-17 09:44:27,193 INFO events: 2,156,831 rows, version 5826068024531461050 published 2026-12-16 19:00:34 UTC
+2026-12-17 09:44:27,193 INFO products: 1,200 rows, version 1452272316590314909 published 2026-12-16 19:00:31 UTC
+2026-12-17 09:44:27,193 INFO promotions: 74 rows, version 2221259941906586327 published 2026-12-16 19:00:31 UTC
+2026-12-17 09:44:27,193 INFO rejected_rows: 5 rows, version 5449922278195416648 published 2026-12-16 19:00:34 UTC
+2026-12-17 09:44:27,194 INFO nothing needs attention
+exit code 0
+44M	/tmp
+
+$ spark-submit rebuild_history.py --data /home/jovyan/data/dev --namespace trial
+2026-12-17 09:44:43,623 INFO rebuild-20261217T094443Z started dev
+2026-12-17 09:44:59,036 INFO 9,226 files match their expected columns
+2026-12-17 09:45:12,128 INFO order lines drafted
+2026-12-17 09:45:26,298 INFO corrections: 28 to apply, 5 rejected
+2026-12-17 09:46:38,164 INFO events drafted
+2026-12-17 09:46:47,440 INFO drafts pass the row and price checks
+2026-12-17 09:47:25,981 INFO events: raw less resent copies: expected 2,156,831, found 2,156,831, ok
+2026-12-17 09:47:25,981 INFO order lines: raw less repeated copies: expected 101,727, found 101,727, ok
+2026-12-17 09:47:25,981 INFO corrections: raw less repeats and rejected: expected 28, found 28, ok
+2026-12-17 09:47:25,981 INFO purchase events match order lines: expected 101,727, found 101,727, ok
+2026-12-17 09:47:25,982 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 09:47:32,077 INFO rebuild-20261217T094443Z published 168s
+exit code 0
+
+Content readers see after running the job again:
+order_lines: 101,727 rows, fingerprint of every column of every row -985241686532736760722
+events: 2,156,831 rows, fingerprint of every column of every row -16292234777481298284355
+
+$ spark-submit recover.py rollback --to-run rebuild-20261216T185755Z --namespace trial
+2026-12-17 09:48:11,535 INFO rollback-20261217T094811Z started to rebuild-20261216T185755Z
+2026-12-17 09:48:26,501 INFO order_lines: back to version 4970796730875348319
+2026-12-17 09:48:27,166 INFO events: back to version 5826068024531461050
+2026-12-17 09:48:27,577 INFO products: back to version 1452272316590314909
+2026-12-17 09:48:27,942 INFO promotions: back to version 2221259941906586327
+2026-12-17 09:48:28,442 INFO rejected_rows: back to version 5449922278195416648
+2026-12-17 09:48:28,443 INFO rollback-20261217T094811Z published 17s
+exit code 0
+
+Content readers see after rolling back to the first rebuild:
+order_lines: 101,727 rows, fingerprint of every column of every row -985241686532736760722
+events: 2,156,831 rows, fingerprint of every column of every row -16292234777481298284355
+
+$ spark-submit recover.py status --namespace trial
+2026-12-17 09:49:46,564 INFO run rebuild-20261216T185755Z (dev): published
+2026-12-17 09:49:46,564 INFO run rebuild-20261217T093939Z (dev): abandoned
+2026-12-17 09:49:46,564 INFO run rebuild-20261217T094443Z (dev): published
+2026-12-17 09:49:46,564 INFO run rollback-20261217T094811Z (to rebuild-20261216T185755Z): published
+2026-12-17 09:49:46,564 INFO order_lines: 101,727 rows, version 4970796730875348319 published 2026-12-17 09:48:26 UTC
+2026-12-17 09:49:46,564 INFO events: 2,156,831 rows, version 5826068024531461050 published 2026-12-17 09:48:27 UTC
+2026-12-17 09:49:46,565 INFO products: 1,200 rows, version 1452272316590314909 published 2026-12-17 09:48:27 UTC
+2026-12-17 09:49:46,565 INFO promotions: 74 rows, version 2221259941906586327 published 2026-12-17 09:48:27 UTC
+2026-12-17 09:49:46,565 INFO rejected_rows: 5 rows, version 5449922278195416648 published 2026-12-17 09:48:28 UTC
+2026-12-17 09:49:46,565 INFO nothing needs attention
+exit code 0
+
+A new order export with one column changed, added to a copy of the dev data.
+
+== renamed:
+renamed 5233 rows
+$ spark-submit rebuild_history.py --data /tmp/changed_export --namespace trial
+2026-12-17 09:52:45,513 INFO rebuild-20261217T095245Z started changed_export
+2026-12-17 09:53:01,868 INFO rebuild-20261217T095245Z stopped Raw files in changed_export: 2 problem(s), nothing was published
+  - orders/export_date=2026-11-02/part-00000.parquet: column unit_price is new
+  - orders/export_date=2026-11-02/part-00000.parquet: column unit_price_ghs is missing
+2026-12-17 09:53:02,486 ERROR Raw files in changed_export: 2 problem(s), nothing was published
+  - orders/export_date=2026-11-02/part-00000.parquet: column unit_price is new
+  - orders/export_date=2026-11-02/part-00000.parquet: column unit_price_ghs is missing
+exit code 1
+
+== retyped:
+retyped 5233 rows
+$ spark-submit rebuild_history.py --data /tmp/changed_export --namespace trial
+2026-12-17 09:53:19,394 INFO rebuild-20261217T095319Z started changed_export
+2026-12-17 09:53:34,782 INFO rebuild-20261217T095319Z stopped Raw files in changed_export: 1 problem(s), nothing was published
+  - orders/export_date=2026-11-02/part-00000.parquet: column quantity is string, expected int
+2026-12-17 09:53:35,206 ERROR Raw files in changed_export: 1 problem(s), nothing was published
+  - orders/export_date=2026-11-02/part-00000.parquet: column quantity is string, expected int
+exit code 1
+
+== unit:
+unit 5233 rows
+$ spark-submit rebuild_history.py --data /tmp/changed_export --namespace trial
+2026-12-17 09:53:52,430 INFO rebuild-20261217T095352Z started changed_export
+2026-12-17 09:54:08,164 INFO 9,227 files match their expected columns
+2026-12-17 09:54:20,149 INFO order lines drafted
+2026-12-17 09:54:33,151 INFO corrections: 28 to apply, 5 rejected
+2026-12-17 09:55:46,807 INFO events drafted
+2026-12-17 09:55:50,645 INFO rebuild-20261217T095352Z stopped Prices of order_lines: 1 problem(s), nothing was published
+  - 2026-11-02: typical price is 100.00 times the catalogue price
+2026-12-17 09:55:50,958 ERROR Prices of order_lines: 1 problem(s), nothing was published
+  - 2026-11-02: typical price is 100.00 times the catalogue price
+exit code 1
+
+== one-month job on the last one
+$ spark-submit reprocess_month.py --data /tmp/changed_export --month 2026-09 --namespace trial
+2026-12-17 09:56:01,835 INFO month-20261217T095601Z started changed_export 2026-09
+2026-12-17 09:56:14,106 INFO 9,227 files match their expected columns
+2026-12-17 09:56:31,365 INFO order lines drafted, 0 corrections applied
+2026-12-17 09:56:36,126 INFO events drafted
+2026-12-17 09:56:38,096 INFO month-20261217T095601Z stopped Prices of order_lines: 1 problem(s), nothing was published
+  - 2026-11-02: typical price is 100.00 times the catalogue price
+2026-12-17 09:56:38,345 ERROR Prices of order_lines: 1 problem(s), nothing was published
+  - 2026-11-02: typical price is 100.00 times the catalogue price
+exit code 1
+
+order_lines: 101,727 rows, fingerprint of every column of every row -985241686532736760722
+events: 2,156,831 rows, fingerprint of every column of every row -16292234777481298284355
+
+$ spark-submit recover.py clean --namespace trial
+2026-12-17 09:57:12,911 INFO events: draft dropped
+2026-12-17 09:57:24,614 INFO events: 2 unpublished version(s) removed
+2026-12-17 09:57:24,907 INFO order_lines: draft dropped
+2026-12-17 09:57:31,414 INFO order_lines: 4 unpublished version(s) removed
+2026-12-17 09:57:41,586 INFO run rollback-20261217T094811Z (to rebuild-20261216T185755Z): published
+2026-12-17 09:57:41,586 INFO run rebuild-20261217T095245Z (changed_export): stopped
+2026-12-17 09:57:41,586 INFO run rebuild-20261217T095319Z (changed_export): stopped
+2026-12-17 09:57:41,586 INFO run rebuild-20261217T095352Z (changed_export): stopped
+2026-12-17 09:57:41,586 INFO run month-20261217T095601Z (changed_export 2026-09): stopped
+2026-12-17 09:57:41,586 INFO order_lines: 101,727 rows, version 4970796730875348319 published 2026-12-17 09:48:26 UTC
+2026-12-17 09:57:41,586 INFO events: 2,156,831 rows, version 5826068024531461050 published 2026-12-17 09:48:27 UTC
+2026-12-17 09:57:41,586 INFO products: 1,200 rows, version 1452272316590314909 published 2026-12-17 09:48:27 UTC
+2026-12-17 09:57:41,587 INFO promotions: 74 rows, version 2221259941906586327 published 2026-12-17 09:48:27 UTC
+2026-12-17 09:57:41,587 INFO rejected_rows: 5 rows, version 5449922278195416648 published 2026-12-17 09:48:28 UTC
+2026-12-17 09:57:41,587 INFO nothing needs attention
+exit code 0

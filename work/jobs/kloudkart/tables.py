@@ -98,12 +98,14 @@ class Lake:
         """Start a draft from the published version, dropping any a failed run left."""
         self.spark.sql(f"ALTER TABLE {self.name(table)} CREATE OR REPLACE BRANCH {DRAFT}")
 
-    def tag_draft(self, table: str, tag: str) -> None:
-        """Give the draft's current version a name, which keeps it from being expired."""
-        snapshot = (self.spark.table(f"{self.name(table)}.refs")
-                    .filter(F.col("name") == DRAFT).first().snapshot_id)
+    def draft_version(self, table: str) -> int:
+        return (self.spark.table(f"{self.name(table)}.refs")
+                .filter(F.col("name") == DRAFT).first().snapshot_id)
+
+    def tag(self, table: str, tag: str, version: int) -> None:
+        """Give a version a name, which keeps it from being expired."""
         self.spark.sql(f"ALTER TABLE {self.name(table)}"
-                       f" CREATE OR REPLACE TAG {tag} AS OF VERSION {snapshot}")
+                       f" CREATE OR REPLACE TAG {tag} AS OF VERSION {version}")
 
     def publish_draft(self, table: str) -> None:
         """Point readers at the draft. They see the old version or the new, never a mix."""

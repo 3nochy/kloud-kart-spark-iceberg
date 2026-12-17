@@ -12,7 +12,7 @@ An auditor must be able to see the figures before and after the corrections. Nob
 
 ## Decision
 
-We keep one row per order line, the copy exported last, and one row per event id. We then merge Finance's corrections into a hidden draft of the order lines, tag the draft before and after the merge, and publish it only once every count reconciles.
+We keep one row per order line, the copy exported last, and one row per event id. We then merge Finance's corrections into a hidden draft of the order lines, publish it only once every count reconciles, and tag the versions before and after the merge.
 
 ## Alternatives considered
 

@@ -28,11 +28,15 @@ def merge_corrections(lake: Lake, corrections: DataFrame) -> None:
     """)
 
 
-def merge_with_audit_tags(lake: Lake, corrections: DataFrame) -> None:
-    """Merge the corrections, naming the versions before and after for an auditor."""
-    lake.tag_draft(ORDER_LINES, BEFORE_CORRECTIONS)
+def merge_for_audit(lake: Lake, corrections: DataFrame) -> dict[str, int]:
+    """Merge the corrections. Returns the versions before and after, by their audit tag.
+
+    The tags themselves are set once the draft is published. Set earlier, they
+    would point an auditor at unchecked data if the run then failed.
+    """
+    before = lake.draft_version(ORDER_LINES)
     merge_corrections(lake, corrections)
-    lake.tag_draft(ORDER_LINES, AFTER_CORRECTIONS)
+    return {BEFORE_CORRECTIONS: before, AFTER_CORRECTIONS: lake.draft_version(ORDER_LINES)}
 
 
 def count_applied(corrections: DataFrame, order_lines: DataFrame) -> int:
