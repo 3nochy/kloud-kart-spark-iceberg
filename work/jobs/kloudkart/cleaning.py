@@ -25,6 +25,17 @@ APP_CLOCK_AHEAD = """
     AND recorded_order_ts >= TIMESTAMP_NTZ'2025-03-01 01:00:00'
     AND export_date <= DATE'2026-05-02'
 """
+# Events are cleaned and stored in slices of about ten days, three to a month.
+# Each slice is one task and one file, small enough to sort in memory.
+SLICES_PER_MONTH = 3
+# The history touches 26 calendar months. A longer one still works: tasks then
+# take more than one slice each.
+EVENT_TASKS = 26 * SLICES_PER_MONTH
+SLICE_OF_EVENT = f"""
+    CAST(coalesce((year(event_ts) * 12 + month(event_ts)) * {SLICES_PER_MONTH}
+                  + least((day(event_ts) - 1) * {SLICES_PER_MONTH} div 30,
+                          {SLICES_PER_MONTH - 1}), 0) AS INT)
+"""
 REVENUE_GHS = "CAST(quantity * unit_price_ghs - discount_ghs AS DECIMAL(14, 2))"
 
 
@@ -53,10 +64,24 @@ def add_category(frame: DataFrame, products: DataFrame) -> DataFrame:
     return frame.join(categories, "product_id", "left")
 
 
+def keep_one_copy(events: DataFrame) -> DataFrame:
+    """Keep one row per event id, moving the data between tasks only once.
+
+    Resent events are exact copies, so both copies fall in the same slice. A copy
+    with a different time would survive here, and the reconciliation would stop
+    the run.
+    """
+    copies = Window.partitionBy("slice", "event_ts", "event_id").orderBy("event_id")
+    return (events.withColumn("slice", F.expr(SLICE_OF_EVENT))
+            .repartitionById(EVENT_TASKS, "slice")
+            .withColumn("copy", F.row_number().over(copies))
+            .filter("copy = 1").drop("copy", "slice"))
+
+
 def clean_events(old_events: DataFrame, new_events: DataFrame,
                  products: DataFrame) -> DataFrame:
     """One row per event, whichever platform sent it and however often (F-07)."""
-    events = combine_events(old_events, new_events).dropDuplicates(["event_id"])
+    events = keep_one_copy(combine_events(old_events, new_events))
     return add_category(events, products).select(EVENT_COLUMNS)
 
 

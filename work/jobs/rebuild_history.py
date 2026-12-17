@@ -18,7 +18,7 @@ from kloudkart.corrections import count_applied, describe_rejected, merge_for_au
 from kloudkart.reconcile import Check, count_extra_copies, count_orders_far_from_purchase
 from kloudkart.runs import logger, record_checks, recorded_run, run_command
 from kloudkart.tables import (EVENTS, ORDER_LINES, PRODUCTS, PROMOTIONS, REJECTED_ROWS, Lake,
-                              replace_all)
+                              replace_all, replace_events)
 
 
 def draft_orders(lake: Lake, raw_orders: DataFrame, products: DataFrame) -> None:
@@ -31,7 +31,7 @@ def draft_events(lake: Lake, data: Path, products: DataFrame) -> None:
     lake.open_draft(EVENTS)
     events = cleaning.clean_events(sources.read_old_platform_events(lake.spark, data),
                                    sources.read_new_platform_events(lake.spark, data), products)
-    replace_all(events, lake.draft_name(EVENTS))
+    replace_events(events, lake.draft_name(EVENTS))
     logger.info("events drafted")
 
 

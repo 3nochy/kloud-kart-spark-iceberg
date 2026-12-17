@@ -1,0 +1,119 @@
+2026-12-17 12:24:21,466 INFO month-20261217T122421Z started history 2026-03
+2026-12-17 12:24:47,195 INFO 9,257 files match their expected columns
+2026-12-17 12:25:42,809 INFO order lines drafted, 1,884 corrections applied
+2026-12-17 12:26:13,588 INFO events drafted
+2026-12-17 12:26:34,636 INFO events: raw less resent copies: expected 4,951,418, found 4,951,418, ok
+2026-12-17 12:26:34,636 INFO order lines: raw less repeated copies: expected 233,853, found 233,853, ok
+2026-12-17 12:26:34,636 INFO corrections applied: expected 1,884, found 1,884, ok
+2026-12-17 12:26:34,636 INFO purchase events match order lines: expected 233,853, found 233,853, ok
+2026-12-17 12:26:34,636 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 12:26:34,636 INFO events in other months: expected 102,542,475, found 102,542,475, ok
+2026-12-17 12:26:34,636 INFO order lines in other months: expected 4,855,626, found 4,855,626, ok
+2026-12-17 12:26:35,104 INFO month-20261217T122421Z published 134s
+2026-03 run 1: exit 0, 149s from command to exit
+2026-12-17 12:26:47,176 INFO month-20261217T122647Z started history 2026-03
+2026-12-17 12:27:00,499 INFO 9,257 files match their expected columns
+2026-12-17 12:27:35,323 INFO order lines drafted, 1,884 corrections applied
+2026-12-17 12:28:07,635 INFO events drafted
+2026-12-17 12:28:29,802 INFO events: raw less resent copies: expected 4,951,418, found 4,951,418, ok
+2026-12-17 12:28:29,803 INFO order lines: raw less repeated copies: expected 233,853, found 233,853, ok
+2026-12-17 12:28:29,803 INFO corrections applied: expected 1,884, found 1,884, ok
+2026-12-17 12:28:29,803 INFO purchase events match order lines: expected 233,853, found 233,853, ok
+2026-12-17 12:28:29,803 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 12:28:29,803 INFO events in other months: expected 102,542,475, found 102,542,475, ok
+2026-12-17 12:28:29,803 INFO order lines in other months: expected 4,855,626, found 4,855,626, ok
+2026-12-17 12:28:30,323 INFO month-20261217T122647Z published 103s
+2026-03 run 2: exit 0, 115s from command to exit
+2026-12-17 12:28:42,956 INFO month-20261217T122842Z started history 2026-03
+2026-12-17 12:28:56,250 INFO 9,257 files match their expected columns
+2026-12-17 12:29:31,838 INFO order lines drafted, 1,884 corrections applied
+2026-12-17 12:30:05,138 INFO events drafted
+2026-12-17 12:30:30,710 INFO events: raw less resent copies: expected 4,951,418, found 4,951,418, ok
+2026-12-17 12:30:30,710 INFO order lines: raw less repeated copies: expected 233,853, found 233,853, ok
+2026-12-17 12:30:30,710 INFO corrections applied: expected 1,884, found 1,884, ok
+2026-12-17 12:30:30,711 INFO purchase events match order lines: expected 233,853, found 233,853, ok
+2026-12-17 12:30:30,711 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 12:30:30,711 INFO events in other months: expected 102,542,475, found 102,542,475, ok
+2026-12-17 12:30:30,711 INFO order lines in other months: expected 4,855,626, found 4,855,626, ok
+2026-12-17 12:30:31,323 INFO month-20261217T122842Z published 108s
+2026-03 run 3: exit 0, 121s from command to exit
+2026-12-17 12:30:43,879 INFO month-20261217T123043Z started history 2025-08
+2026-12-17 12:30:57,127 INFO 9,257 files match their expected columns
+2026-12-17 12:31:36,553 INFO order lines drafted, 0 corrections applied
+2026-12-17 12:32:14,888 INFO events drafted
+2026-12-17 12:32:44,224 INFO events: raw less resent copies: expected 4,302,035, found 4,302,035, ok
+2026-12-17 12:32:44,224 INFO order lines: raw less repeated copies: expected 203,609, found 203,609, ok
+2026-12-17 12:32:44,224 INFO corrections applied: expected 0, found 0, ok
+2026-12-17 12:32:44,224 INFO purchase events match order lines: expected 203,609, found 203,609, ok
+2026-12-17 12:32:44,224 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 12:32:44,224 INFO events in other months: expected 103,191,858, found 103,191,858, ok
+2026-12-17 12:32:44,224 INFO order lines in other months: expected 4,885,870, found 4,885,870, ok
+2026-12-17 12:32:44,743 INFO month-20261217T123043Z published 121s
+2025-08 run 1: exit 0, 134s from command to exit
+2026-12-17 12:32:59,296 INFO month-20261217T123259Z started history 2025-08
+2026-12-17 12:33:15,383 INFO 9,257 files match their expected columns
+2026-12-17 12:34:12,672 INFO order lines drafted, 0 corrections applied
+2026-12-17 12:34:52,622 INFO events drafted
+2026-12-17 12:35:20,774 INFO events: raw less resent copies: expected 4,302,035, found 4,302,035, ok
+2026-12-17 12:35:20,775 INFO order lines: raw less repeated copies: expected 203,609, found 203,609, ok
+2026-12-17 12:35:20,775 INFO corrections applied: expected 0, found 0, ok
+2026-12-17 12:35:20,775 INFO purchase events match order lines: expected 203,609, found 203,609, ok
+2026-12-17 12:35:20,775 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 12:35:20,775 INFO events in other months: expected 103,191,858, found 103,191,858, ok
+2026-12-17 12:35:20,775 INFO order lines in other months: expected 4,885,870, found 4,885,870, ok
+2026-12-17 12:35:21,344 INFO month-20261217T123259Z published 142s
+2025-08 run 2: exit 0, 157s from command to exit
+2026-12-17 12:35:34,061 INFO month-20261217T123534Z started history 2025-08
+2026-12-17 12:35:47,409 INFO 9,257 files match their expected columns
+2026-12-17 12:36:27,385 INFO order lines drafted, 0 corrections applied
+2026-12-17 12:37:08,630 INFO events drafted
+2026-12-17 12:37:37,365 INFO events: raw less resent copies: expected 4,302,035, found 4,302,035, ok
+2026-12-17 12:37:37,365 INFO order lines: raw less repeated copies: expected 203,609, found 203,609, ok
+2026-12-17 12:37:37,365 INFO corrections applied: expected 0, found 0, ok
+2026-12-17 12:37:37,365 INFO purchase events match order lines: expected 203,609, found 203,609, ok
+2026-12-17 12:37:37,365 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 12:37:37,365 INFO events in other months: expected 103,191,858, found 103,191,858, ok
+2026-12-17 12:37:37,366 INFO order lines in other months: expected 4,885,870, found 4,885,870, ok
+2026-12-17 12:37:37,880 INFO month-20261217T123534Z published 124s
+2025-08 run 3: exit 0, 136s from command to exit
+2026-12-17 12:37:50,329 INFO month-20261217T123750Z started history 2025-12
+2026-12-17 12:38:03,620 INFO 9,257 files match their expected columns
+2026-12-17 12:38:35,607 INFO order lines drafted, 0 corrections applied
+2026-12-17 12:39:16,916 INFO events drafted
+2026-12-17 12:39:41,995 INFO events: raw less resent copies: expected 6,785,351, found 6,785,351, ok
+2026-12-17 12:39:41,995 INFO order lines: raw less repeated copies: expected 321,352, found 321,352, ok
+2026-12-17 12:39:41,995 INFO corrections applied: expected 0, found 0, ok
+2026-12-17 12:39:41,995 INFO purchase events match order lines: expected 321,352, found 321,352, ok
+2026-12-17 12:39:41,995 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 12:39:41,995 INFO events in other months: expected 100,708,542, found 100,708,542, ok
+2026-12-17 12:39:41,995 INFO order lines in other months: expected 4,768,127, found 4,768,127, ok
+2026-12-17 12:39:42,511 INFO month-20261217T123750Z published 112s
+2025-12 run 1: exit 0, 125s from command to exit
+2026-12-17 12:39:55,069 INFO month-20261217T123955Z started history 2025-12
+2026-12-17 12:40:09,048 INFO 9,257 files match their expected columns
+2026-12-17 12:40:40,956 INFO order lines drafted, 0 corrections applied
+2026-12-17 12:41:21,109 INFO events drafted
+2026-12-17 12:41:46,167 INFO events: raw less resent copies: expected 6,785,351, found 6,785,351, ok
+2026-12-17 12:41:46,168 INFO order lines: raw less repeated copies: expected 321,352, found 321,352, ok
+2026-12-17 12:41:46,168 INFO corrections applied: expected 0, found 0, ok
+2026-12-17 12:41:46,168 INFO purchase events match order lines: expected 321,352, found 321,352, ok
+2026-12-17 12:41:46,168 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 12:41:46,168 INFO events in other months: expected 100,708,542, found 100,708,542, ok
+2026-12-17 12:41:46,168 INFO order lines in other months: expected 4,768,127, found 4,768,127, ok
+2026-12-17 12:41:46,707 INFO month-20261217T123955Z published 112s
+2025-12 run 2: exit 0, 124s from command to exit
+2026-12-17 12:41:59,586 INFO month-20261217T124159Z started history 2025-12
+2026-12-17 12:42:13,055 INFO 9,257 files match their expected columns
+2026-12-17 12:42:44,562 INFO order lines drafted, 0 corrections applied
+2026-12-17 12:43:35,952 INFO events drafted
+2026-12-17 12:44:04,935 INFO events: raw less resent copies: expected 6,785,351, found 6,785,351, ok
+2026-12-17 12:44:04,936 INFO order lines: raw less repeated copies: expected 321,352, found 321,352, ok
+2026-12-17 12:44:04,936 INFO corrections applied: expected 0, found 0, ok
+2026-12-17 12:44:04,936 INFO purchase events match order lines: expected 321,352, found 321,352, ok
+2026-12-17 12:44:04,936 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 12:44:04,936 INFO events in other months: expected 100,708,542, found 100,708,542, ok
+2026-12-17 12:44:04,936 INFO order lines in other months: expected 4,768,127, found 4,768,127, ok
+2026-12-17 12:44:06,033 INFO month-20261217T124159Z published 126s
+2025-12 run 3: exit 0, 139s from command to exit
+all months lake.curated.events: version 4028536568133142827 has 107,493,893 rows, published has 107,493,893 rows, identical
+all months lake.curated.order_lines: version 7167835230778144906 has 5,089,479 rows, published has 5,089,479 rows, identical

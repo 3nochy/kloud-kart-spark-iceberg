@@ -1,0 +1,75 @@
+2026-12-17 11:03 local-1797504606083 method=two-shuffles aqe=on shuffle_partitions=200: 790 s, 28 files, 1,914 MiB, 107,493,893 rows ok
+2026-12-17 11:16 local-1797505411267 method=two-shuffles aqe=on shuffle_partitions=800: 783 s, 27 files, 1,903 MiB, 107,493,893 rows ok
+2026-12-17 11:31 local-1797506212928 method=two-shuffles aqe=off shuffle_partitions=200: 843 s, 26 files, 1,913 MiB, 107,493,893 rows ok
+2026-12-17 11:39 local-1797507073389 method=one-shuffle aqe=on shuffle_partitions=200: 511 s, 74 files, 1,386 MiB, 107,493,893 rows ok
+2026-12-17 11:48 local-1797507602019 method=one-shuffle aqe=off shuffle_partitions=200: 498 s, 74 files, 1,386 MiB, 107,493,893 rows ok
+2026-12-17 11:56 local-1797508115852 method=one-shuffle aqe=on shuffle_partitions=200: 491 s, 74 files, 1,386 MiB, 107,493,893 rows ok
+
+task slots: 4
+tune_events local-1797504606083
+Spark session: 798 s
+
+MiB unless stated. Spill is bytes written to disk.
+stage  start  secs tasks   input shuf in shuf out   spill  output  gc s median s slowest largest  where
+    0      8     8   448       0       0        0       0       0     1     0.07    5.4x       -  parquet
+    2     19   370   303      23       0     8142    4239       0    30     0.70   90.5x    1.0x  $anonfun$withThreadLocalCaptured$2
+    4    389   237   200       0    8142     7807       0       0    10     4.55    1.8x    1.0x  $anonfun$withThreadLocalCaptured$2
+    7    626   170    24       0    7807        0       0    1914    13    27.88    1.3x    1.2x  overwrite
+all stages: input 23, shuffle written 15,949, spill 4,239, task time 3,094 s, of which GC 55 s
+
+task slots: 4
+tune_events local-1797505411267
+Spark session: 795 s
+
+MiB unless stated. Spill is bytes written to disk.
+stage  start  secs tasks   input shuf in shuf out   spill  output  gc s median s slowest largest  where
+    0     12     7   448       0       0        0       0       0     1     0.06    8.4x       -  parquet
+    2     23   365   303      23       0     8289   12734       0    31     0.72   91.0x    1.0x  $anonfun$withThreadLocalCaptured$2
+    4    389   249   160       0    8289     7797       0       0    16     6.03    2.2x    1.0x  $anonfun$withThreadLocalCaptured$2
+    7    638   156    25       0    7797        0       0    1903    12    24.97    1.3x    1.3x  overwrite
+all stages: input 23, shuffle written 16,086, spill 12,734, task time 3,088 s, of which GC 60 s
+
+task slots: 4
+tune_events local-1797506212928
+Spark session: 854 s
+
+MiB unless stated. Spill is bytes written to disk.
+stage  start  secs tasks   input shuf in shuf out   spill  output  gc s median s slowest largest  where
+    0     10     8   448       0       0        0       0       0     2     0.07    5.4x       -  parquet
+    2     21   359   303      23       0     8142    4166       0    26     0.70   86.7x    1.0x  overwrite
+    3    380   263   200       0    8142     7807       0       0    11     4.81    2.3x    1.0x  overwrite
+    4    643   209   200       0    7807        0       0    1913    15     0.01 13458.4x       -  overwrite
+all stages: input 23, shuffle written 15,949, spill 4,166, task time 3,320 s, of which GC 54 s
+
+task slots: 4
+tune_events local-1797507073389
+Spark session: 522 s
+
+MiB unless stated. Spill is bytes written to disk.
+stage  start  secs tasks   input shuf in shuf out   spill  output  gc s median s slowest largest  where
+    0     11     8   448       0       0        0       0       0     1     0.07    7.5x       -  parquet
+    2     27   164   303      23       0     7132       0       0    31     0.43   92.8x    1.0x  $anonfun$withThreadLocalCaptured$2
+    4    192   329    78       0    7132        0     157    1386    39    17.15    1.9x    1.7x  overwrite
+all stages: input 23, shuffle written 7,132, spill 157, task time 1,994 s, of which GC 71 s
+
+task slots: 4
+tune_events local-1797507602019
+Spark session: 508 s
+
+MiB unless stated. Spill is bytes written to disk.
+stage  start  secs tasks   input shuf in shuf out   spill  output  gc s median s slowest largest  where
+    0      9     8   448       0       0        0       0       0     2     0.07    5.8x       -  parquet
+    2     22   123   303      23       0     7132       0       0    27     0.34   63.1x    1.0x  overwrite
+    3    144   362    78       0    7132        0     157    1386    39    18.98    2.3x    1.7x  overwrite
+all stages: input 23, shuffle written 7,132, spill 157, task time 1,956 s, of which GC 68 s
+
+task slots: 4
+tune_events local-1797508115852
+Spark session: 500 s
+
+MiB unless stated. Spill is bytes written to disk.
+stage  start  secs tasks   input shuf in shuf out   spill  output  gc s median s slowest largest  where
+    0      9    10   448       0       0        0       0       0     2     0.08    7.1x       -  parquet
+    2     24   129   303      23       0     7132       0       0    21     0.32   78.7x    1.0x  $anonfun$withThreadLocalCaptured$2
+    4    153   346    78       0    7132        0     157    1386    41    18.10    2.0x    1.7x  overwrite
+all stages: input 23, shuffle written 7,132, spill 157, task time 1,928 s, of which GC 64 s

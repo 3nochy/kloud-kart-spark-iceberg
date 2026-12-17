@@ -117,3 +117,13 @@ class Lake:
 def replace_all(frame: DataFrame, table_name: str) -> None:
     """Replace every row of a table or draft in one commit."""
     frame.writeTo(table_name).overwrite(F.lit(True))
+
+
+def replace_events(frame: DataFrame, table_name: str, condition: str = "true") -> None:
+    """Replace the events that meet the condition, in one commit.
+
+    Cleaned events are already grouped for writing, one file to a task, so
+    Iceberg is told not to shuffle them a second time.
+    """
+    (frame.writeTo(table_name).option("distribution-mode", "none")
+     .option("fanout-enabled", "true").overwrite(F.expr(condition)))

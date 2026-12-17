@@ -72,7 +72,7 @@ docker compose exec -T -w /tmp spark spark-sql -e "
    docker compose exec -T spark bash -c 'rm -rf /tmp/blockmgr-* /tmp/spark-*'
    ```
 
-5. **Run the same job again.** Running a job twice gives the same result as running it once. The full rebuild takes about 23 minutes.
+5. **Run the same job again.** Running a job twice gives the same result as running it once. The full rebuild takes about 14 minutes.
 
    ```bash
    docker compose exec -T spark spark-submit /home/jovyan/work/jobs/rebuild_history.py --data /home/jovyan/data/history
@@ -99,7 +99,7 @@ Readers may be seeing new orders beside old events. Tell Adwoa not to use the fi
 docker compose exec -T spark spark-submit /home/jovyan/work/jobs/reprocess_month.py --data /home/jovyan/data/history --month 2026-03
 ```
 
-It takes about three minutes. Only that month is replaced, and the job checks that every other month kept its row count before it publishes. Run one job at a time, because they share the same draft. Then run `build_promotions.py`, as in step 6.
+It takes about two and a half minutes. Only that month is replaced, and the job checks that every other month kept its row count before it publishes. Run one job at a time, because they share the same draft. Then run `build_promotions.py`, as in step 6.
 
 ## Roll back to a known-good version
 

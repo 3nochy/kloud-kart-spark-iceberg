@@ -1,0 +1,17 @@
+2026-12-17 14:13 local-1797516745135 dev: 74 promotions in 41 s, Spark's peak memory 1,354 MiB, revenue 8,436,924.51
+promotions that differ from the Pandas report: 0 of 74
+2026-12-17 14:14 local-1797516797622 history: 74 promotions in 94 s, Spark's peak memory 2,467 MiB, revenue 450,929,603.28
+2026-12-17 14:16 local-1797516904085 history: 74 promotions in 85 s, Spark's peak memory 2,264 MiB, revenue 450,929,603.28
+2026-12-17 14:18 local-1797516999637 history: 74 promotions in 79 s, Spark's peak memory 2,432 MiB, revenue 450,929,603.28
+
+task slots: 4
+analyst_report local-1797516999637
+Spark session: 85 s
+
+MiB unless stated. Spill is bytes written to disk.
+stage  start  secs tasks   input shuf in shuf out   spill  output  gc s median s slowest largest  where
+    0      8     7   448       0       0        0       0       0     1     0.07    6.8x       -  parquet
+    4     21     8     9       1       0        3       0       0     2     3.50    1.2x    2.5x  collect
+    5     21    62   303      23       0        0       0       0     3     0.27   30.7x    1.0x  collect
+    7     29    55     3       0       3        0       0       0     0     0.76    1.1x    1.3x  collect
+all stages: input 24, shuffle written 3, spill 0, task time 287 s, of which GC 6 s

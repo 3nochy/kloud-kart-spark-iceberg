@@ -1,0 +1,46 @@
+== First full rebuild, two shuffles
+task slots: 4
+rebuild_history local-1797447894420
+Spark session: 1408 s
+
+MiB unless stated. Spill is bytes written to disk.
+stage  start  secs tasks   input shuf in shuf out   spill  output  gc s median s slowest largest  where
+    2     34    18     9       0       0      227       0       0     4     8.77    1.1x    2.0x  $anonfun$withThreadLocalCaptured$2
+    4     53    23     5       0     227      292       0       0     2    22.34    1.0x    1.0x  $anonfun$withThreadLocalCaptured$2
+    7     76    16     5       0     292        0       0      95     3    14.37    1.1x    1.1x  overwrite
+   15     99     9   200       0      39        0       0       0     0     0.17    2.2x    1.0x  count
+   32    114     6   200       0      39        0       0       0     0     0.11    2.6x    1.0x  count
+   58    134     6   448       0       0        0       0       0     1     0.05    4.6x       -  parquet
+   60    141   432   303      23       0     8142    4176       0    35     0.89   96.8x    1.0x  $anonfun$withThreadLocalCaptured$2
+   62    574   311   200       0    8142     7807       0       0    19     6.06    1.9x    1.0x  $anonfun$withThreadLocalCaptured$2
+   65    885   204    24       0    7807        0       0    1914    17    35.01    1.2x    1.2x  overwrite
+   66   1090     6     8       0       0        0       0       0     0     2.86    1.3x    1.3x  first
+   69   1096    26    27       0       0        0       0       0     3     3.96    1.5x    1.1x  first
+   73   1123     7     8       0       0        0       0       0     2     3.49    1.5x    1.0x  collect
+   79   1130    59    27       0       0        1       0       0    13     7.88    2.0x    1.1x  collect
+   84   1190     6   448       0       0        0       0       0     0     0.04    4.9x       -  parquet
+   94   1198    99   303      23       0     1159     652       0     8     0.28   92.3x    1.0x  first
+   96   1297    59    20       0    1159        0    1842       0     2    11.67    1.1x    1.0x  first
+  131   1377    13    26       2       0       41       0       0     1     1.37    2.0x    1.0x  $anonfun$withThreadLocalCaptured$2
+  134   1390     7     4       0      78        0       0       0     1     6.91    1.0x    1.0x  $anonfun$withThreadLocalCaptured$2
+all stages: input 53, shuffle written 17,933, spill 6,670, task time 5,360 s, of which GC 116 s
+
+== Tuned full rebuild, one shuffle
+task slots: 4
+rebuild_history local-1797503658495
+Spark session: 815 s
+
+MiB unless stated. Spill is bytes written to disk.
+stage  start  secs tasks   input shuf in shuf out   spill  output  gc s median s slowest largest  where
+    2     29    12     9       0       0      227       0       0     3     5.29    1.2x    2.0x  $anonfun$withThreadLocalCaptured$2
+    4     41    13     5       0     227      292       0       0     1    13.04    1.0x    1.0x  $anonfun$withThreadLocalCaptured$2
+    7     55    11     5       0     292        0       0      95     2     9.39    1.1x    1.1x  overwrite
+   60     98   144   303      23       0     7132       0       0    22     0.43   59.6x    1.0x  $anonfun$withThreadLocalCaptured$2
+   62    242   365    78       0    7132        0     157    1386    43    19.73    1.9x    1.7x  overwrite
+   63    607     5     8       0       0        0       0       0     0     2.56    1.1x    1.0x  first
+   66    613    19    73       1       0        0       0       0     2     0.84    4.2x    1.1x  first
+   76    638    25    73       1       0        3       0       0     4     1.27    2.4x    1.1x  collect
+   91    668    66   303      23       0     1159     652       0     3     0.22   72.9x    1.0x  first
+   93    734    48    20       0    1159        0    1842       0     1     9.48    1.1x    1.0x  first
+  128    795     8    72       5       0       39       0       0     1     0.26    4.4x    1.0x  $anonfun$withThreadLocalCaptured$2
+all stages: input 61, shuffle written 9,117, spill 2,651, task time 3,067 s, of which GC 88 s

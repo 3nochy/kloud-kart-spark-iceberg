@@ -2,8 +2,8 @@ from datetime import datetime
 from decimal import Decimal
 
 import pytest
-from exports import (CORRECTION_HEADER, ORDER_FILE_COLUMNS, write_june_orders, write_parquet,
-                     write_small_export)
+from exports import (CORRECTION_HEADER, NEW_EVENT_COLUMNS, ORDER_FILE_COLUMNS, purchase,
+                     write_june_orders, write_parquet, write_small_export)
 from pyspark.errors import PySparkException
 
 import rebuild_history
@@ -98,6 +98,12 @@ def add_an_order_without_a_purchase_event(export):
                       "delivered", order_id="KK-4")
 
 
+def resend_an_event_with_another_time(export):
+    view = purchase("KK-2", datetime(2026, 4, 17, 18, 30), platform="new")[0]
+    write_parquet(export / "clickstream/ingest_date=2026-04-17/part-0.parquet",
+                  NEW_EVENT_COLUMNS, [view])
+
+
 def add_conflicting_corrections(export):
     (export / "corrections/finance_corrections.csv").write_text(
         CORRECTION_HEADER + "KK-2,1,25.00,not recorded,2026-09-18\n"
@@ -109,6 +115,8 @@ def add_conflicting_corrections(export):
     (add_an_unknown_status, ContractError, "unknown status"),
     (add_an_order_without_a_purchase_event, ReconciliationError,
      "purchase events match order lines: expected 4, found 3"),
+    (resend_an_event_with_another_time, ReconciliationError,
+     "events: raw less resent copies: expected 6, found 7"),
     (add_conflicting_corrections, PySparkException, "MERGE_CARDINALITY_VIOLATION"),
 ])
 def test_a_run_that_stops_leaves_the_published_tables_alone(

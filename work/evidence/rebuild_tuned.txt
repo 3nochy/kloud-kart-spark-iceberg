@@ -1,0 +1,38 @@
+2026-12-17 10:34:27,075 INFO rebuild-20261217T103427Z started history
+2026-12-17 10:34:43,402 INFO 9,257 files match their expected columns
+2026-12-17 10:35:23,136 INFO order lines drafted
+2026-12-17 10:35:41,329 INFO corrections: 1884 to apply, 5 rejected
+2026-12-17 10:44:24,360 INFO events drafted
+2026-12-17 10:45:20,906 INFO drafts pass the row and price checks
+2026-12-17 10:47:45,507 INFO events: raw less resent copies: expected 107,493,893, found 107,493,893, ok
+2026-12-17 10:47:45,507 INFO order lines: raw less repeated copies: expected 5,089,479, found 5,089,479, ok
+2026-12-17 10:47:45,507 INFO corrections: raw less repeats and rejected: expected 1,884, found 1,884, ok
+2026-12-17 10:47:45,508 INFO purchase events match order lines: expected 5,089,479, found 5,089,479, ok
+2026-12-17 10:47:45,508 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 10:47:51,681 INFO rebuild-20261217T103427Z published 805s
+all months lake.curated.events: version 4028536568133142827 has 107,493,893 rows, published has 107,493,893 rows, identical
+all months lake.curated.order_lines: version 7167835230778144906 has 5,089,479 rows, published has 5,089,479 rows, identical
+2026-12-17 11:57:12,315 INFO rebuild-20261217T115712Z started history
+2026-12-17 11:57:26,504 INFO 9,257 files match their expected columns
+2026-12-17 11:58:05,361 INFO order lines drafted
+2026-12-17 11:58:24,114 INFO corrections: 1884 to apply, 5 rejected
+2026-12-17 12:06:44,179 INFO events drafted
+2026-12-17 12:07:35,755 INFO drafts pass the row and price checks
+2026-12-17 12:10:02,228 INFO events: raw less resent copies: expected 107,493,893, found 107,493,893, ok
+2026-12-17 12:10:02,229 INFO order lines: raw less repeated copies: expected 5,089,479, found 5,089,479, ok
+2026-12-17 12:10:02,229 INFO corrections: raw less repeats and rejected: expected 1,884, found 1,884, ok
+2026-12-17 12:10:02,229 INFO purchase events match order lines: expected 5,089,479, found 5,089,479, ok
+2026-12-17 12:10:02,230 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 12:10:07,633 INFO rebuild-20261217T115712Z published 775s
+2026-12-17 12:10:24,196 INFO rebuild-20261217T121024Z started history
+2026-12-17 12:10:38,401 INFO 9,257 files match their expected columns
+2026-12-17 12:11:16,603 INFO order lines drafted
+2026-12-17 12:11:33,863 INFO corrections: 1884 to apply, 5 rejected
+2026-12-17 12:20:26,453 INFO events drafted
+2026-12-17 12:21:28,114 INFO drafts pass the row and price checks
+2026-12-17 12:23:56,696 INFO events: raw less resent copies: expected 107,493,893, found 107,493,893, ok
+2026-12-17 12:23:56,696 INFO order lines: raw less repeated copies: expected 5,089,479, found 5,089,479, ok
+2026-12-17 12:23:56,696 INFO corrections: raw less repeats and rejected: expected 1,884, found 1,884, ok
+2026-12-17 12:23:56,697 INFO purchase events match order lines: expected 5,089,479, found 5,089,479, ok
+2026-12-17 12:23:56,697 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 12:24:05,041 INFO rebuild-20261217T121024Z published 821s

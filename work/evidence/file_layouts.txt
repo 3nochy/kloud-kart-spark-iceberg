@@ -1,0 +1,10 @@
+file_layouts, 2026-12-17 12:56 UTC, local-1797512177739. Queries: median of 3 after a warm-up.
+layout                          files    MiB avg MiB write s |  one sale s read MiB |   90 days s read MiB | two years s read MiB
+chosen: month, by time, zstd       74  1,386   18.73     346 |        0.35      4.1 |        2.16     32.2 |       16.14    222.6
+not sorted by time                 74  1,381   18.67     402 |        0.23      9.2 |        2.02     78.2 |       16.54    504.7
+tiny files                     53,785  1,693    0.03     598 |        0.57      3.2 |       19.80    121.9 |      112.77    558.4
+partitioned by day                732  1,393    1.90     429 |        0.29      1.1 |        2.81     37.5 |       19.99    267.9
+no partitions                      74  1,386   18.73     374 |        0.40      4.1 |        2.17     32.2 |       18.14    222.6
+snappy                             74  1,947   26.31     358 |        0.38      7.0 |        1.71     56.7 |       18.23    403.5
+gzip                               74  1,362   18.40     385 |        0.34      4.5 |        1.87     35.0 |       17.87    245.2
+uncompressed                       74  3,373   45.58     362 |        0.21     12.4 |        1.90    111.8 |       15.06    741.8

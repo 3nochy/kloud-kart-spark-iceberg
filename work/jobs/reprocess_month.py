@@ -19,7 +19,7 @@ from kloudkart.corrections import count_applied, merge_corrections
 from kloudkart.months import Month
 from kloudkart.reconcile import Check, count_extra_copies, count_orders_far_from_purchase
 from kloudkart.runs import logger, record_checks, recorded_run, run_command
-from kloudkart.tables import EVENTS, ORDER_LINES, Lake
+from kloudkart.tables import EVENTS, ORDER_LINES, Lake, replace_events
 
 # An order and its purchase event can fall either side of midnight on the 1st.
 MONTH_EDGE_MINUTES = 5
@@ -74,8 +74,8 @@ def reprocess(lake: Lake, data: Path, month: Month, run_id: str) -> None:
     correction_count = corrections.count()
     merge_corrections(lake, corrections)
     logger.info("order lines drafted, %s corrections applied", f"{correction_count:,}")
-    replace_month(cleaning.clean_events(old_events, new_events, products),
-                  lake.draft_name(EVENTS), month, "event_ts")
+    replace_events(cleaning.clean_events(old_events, new_events, products),
+                   lake.draft_name(EVENTS), month.covers("event_ts"))
     logger.info("events drafted")
 
     all_lines, all_events = lake.read_draft(ORDER_LINES), lake.read_draft(EVENTS)
