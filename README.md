@@ -130,7 +130,7 @@ work/
 - Memo to Nana: [client_memo.md](client_memo.md)
 - Improvement beyond the brief: [improvement.md](improvement.md)
 - Recovery runbook: [runbooks/recovery.md](runbooks/recovery.md)
-- Post-mortems: written in `postmortems/` after each incident drill
+- Post-mortems: one per incident drill, in `postmortems/`. The drills are unannounced, so this folder is added within a day of each one.
 
 ## Order of work
 
