@@ -124,9 +124,19 @@ Use this when a run was published but its figures are wrong. It moves orders, ev
 
 3. Run `status`, then `build_promotions.py`, because the promotion table is not rolled back.
 
-To undo a rollback, roll back to the newer run. If the command says a version no longer exists, it has been expired. Run the full rebuild instead.
+To undo a rollback, roll back to the newer run. After maintenance, only the last three published runs can be reached. If the command says a version no longer exists, it has been removed: run the full rebuild instead.
 
 **The audit tags do not move.** `before_corrections` and `after_corrections` describe the last full rebuild. After going back past a rebuild, run the rebuild again before giving an auditor those figures.
+
+## Maintain the tables
+
+Run this weekly, or after several runs, when no other job is running. It takes a few minutes:
+
+```bash
+docker compose exec -T spark spark-submit /home/jovyan/work/jobs/maintain_tables.py
+```
+
+It merges small files, removes table versions that the last three published runs and the audit tags do not need, and deletes unused files more than a day old. Younger unused files are left, in case a job is still writing them. It refuses to start if a run is unfinished or a draft is open: deal with those first, as above. To keep more runs within reach of a rollback, add `--keep-runs 5`.
 
 ## A job stopped because the data changed
 

@@ -160,7 +160,9 @@ def roll_back(lake: Lake, run_id: str) -> None:
     targets = {}
     for table in REBUILT_TABLES:
         versions = [version for when, version in publications(lake, table) if when <= run.ended]
-        if not versions:
+        kept = {row.snapshot_id for row in lake.spark.table(f"{lake.name(table)}.snapshots")
+                .select("snapshot_id").collect()}
+        if not versions or versions[-1] not in kept:
             raise RecoveryError(f"Run {run_id}", [f"its version of {table} no longer exists"])
         targets[table] = versions[-1]
     for table, version in targets.items():

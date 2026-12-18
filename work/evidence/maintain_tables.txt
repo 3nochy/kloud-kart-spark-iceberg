@@ -1,0 +1,59 @@
+== Before, 2026-12-18 15:46 UTC
+order line revenue at before_corrections: GHS 6,359,239,344.68
+order line revenue at after_corrections: GHS 6,358,891,762.17
+8376	/home/jovyan/lake/warehouse/curated
+
+== maintain_tables.py
+2026-12-18 15:47:23,082 INFO maintain-20261218T154723Z started keep 3 runs
+2026-12-18 15:47:26,060 INFO keeping what month-20261217T124159Z, evolve-20261218T071421Z, evolve-20261218T071912Z needs
+2026-12-18 15:47:42,018 INFO events: 0 small files merged, 23 old versions and 0 stray files removed
+2026-12-18 15:47:42,018 INFO events before: 25 versions, 84 live files (6 small), 310 files using 7,760 MiB on disk, 342 metadata files
+2026-12-18 15:47:42,323 INFO events after:  2 versions, 84 live files (6 small), 94 files using 1,603 MiB on disk, 62 metadata files
+2026-12-18 15:47:51,452 INFO order_lines: 0 small files merged, 44 old versions and 32 stray files removed
+2026-12-18 15:47:51,452 INFO order_lines before: 49 versions, 24 live files (0 small), 127 files using 529 MiB on disk, 514 metadata files
+2026-12-18 15:47:51,677 INFO order_lines after:  5 versions, 24 live files (0 small), 29 files using 120 MiB on disk, 76 metadata files
+2026-12-18 15:48:00,534 INFO products: 0 small files merged, 3 old versions and 0 stray files removed
+2026-12-18 15:48:00,534 INFO products before: 4 versions, 1 live files (1 small), 4 files using 0 MiB on disk, 34 metadata files
+2026-12-18 15:48:00,745 INFO products after:  1 versions, 1 live files (1 small), 1 files using 0 MiB on disk, 22 metadata files
+2026-12-18 15:48:06,900 INFO promotions: 0 small files merged, 3 old versions and 0 stray files removed
+2026-12-18 15:48:06,900 INFO promotions before: 4 versions, 1 live files (1 small), 4 files using 0 MiB on disk, 34 metadata files
+2026-12-18 15:48:07,205 INFO promotions after:  1 versions, 1 live files (1 small), 1 files using 0 MiB on disk, 22 metadata files
+2026-12-18 15:48:10,403 INFO promotion_performance: 63 small files merged, 0 old versions and 0 stray files removed
+2026-12-18 15:48:10,403 INFO promotion_performance before: 1 versions, 63 live files (63 small), 63 files using 1 MiB on disk, 10 metadata files
+2026-12-18 15:48:10,694 INFO promotion_performance after:  2 versions, 1 live files (1 small), 64 files using 1 MiB on disk, 20 metadata files
+2026-12-18 15:48:18,687 INFO rejected_rows: 5 small files merged, 3 old versions and 0 stray files removed
+2026-12-18 15:48:18,687 INFO rejected_rows before: 4 versions, 5 live files (5 small), 20 files using 0 MiB on disk, 34 metadata files
+2026-12-18 15:48:18,886 INFO rejected_rows after:  2 versions, 1 live files (1 small), 6 files using 0 MiB on disk, 30 metadata files
+2026-12-18 15:48:26,257 INFO reconciliation: 102 small files merged, 27 old versions and 0 stray files removed
+2026-12-18 15:48:26,257 INFO reconciliation before: 27 versions, 102 live files (102 small), 102 files using 0 MiB on disk, 166 metadata files
+2026-12-18 15:48:26,442 INFO reconciliation after:  1 versions, 1 live files (1 small), 1 files using 0 MiB on disk, 102 metadata files
+2026-12-18 15:48:33,466 INFO run_log: 53 small files merged, 53 old versions and 0 stray files removed
+2026-12-18 15:48:33,466 INFO run_log before: 53 versions, 53 live files (53 small), 53 files using 0 MiB on disk, 322 metadata files
+2026-12-18 15:48:33,796 INFO run_log after:  1 versions, 1 live files (1 small), 1 files using 0 MiB on disk, 154 metadata files
+2026-12-18 15:48:33,796 INFO maintain-20261218T154723Z published 71s
+exit 0, command to exit 95 s
+
+== After
+order line revenue at before_corrections: GHS 6,359,239,344.68
+order line revenue at after_corrections: GHS 6,358,891,762.17
+events: 107,493,893 rows, every row unchanged
+order_lines: 5,089,479 rows, every row unchanged
+products: 1,200 rows, every row unchanged
+promotions: 74 rows, every row unchanged
+promotion_performance: 74 rows, every row unchanged
+rejected_rows: 5 rows, every row unchanged
+1745	/home/jovyan/lake/warehouse/curated
+2026-12-18 15:50:14,095 INFO nothing needs attention
+
+== maintain_tables.py again
+2026-12-18 15:50:33,011 INFO maintain-20261218T155033Z started keep 3 runs
+2026-12-18 15:50:42,713 INFO events: 0 small files merged, 0 old versions and 0 stray files removed
+2026-12-18 15:50:46,929 INFO order_lines: 0 small files merged, 0 old versions and 0 stray files removed
+2026-12-18 15:50:49,909 INFO products: 0 small files merged, 0 old versions and 0 stray files removed
+2026-12-18 15:50:52,547 INFO promotions: 0 small files merged, 0 old versions and 0 stray files removed
+2026-12-18 15:50:55,063 INFO promotion_performance: 0 small files merged, 0 old versions and 0 stray files removed
+2026-12-18 15:50:57,604 INFO rejected_rows: 0 small files merged, 0 old versions and 0 stray files removed
+2026-12-18 15:51:00,286 INFO reconciliation: 0 small files merged, 0 old versions and 0 stray files removed
+2026-12-18 15:51:10,409 INFO run_log: 3 small files merged, 3 old versions and 0 stray files removed
+2026-12-18 15:51:10,843 INFO maintain-20261218T155033Z published 38s
+exit 0, command to exit 57 s

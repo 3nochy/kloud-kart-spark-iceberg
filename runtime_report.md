@@ -199,6 +199,24 @@ Writing by category made the jobs slower, because each task kept five files open
 
 Against the layout before the change, the rebuild is 13% slower than the first day's 805 s, and the December month 32% slower than its 112 s. Both still meet their targets, but a month counted from command to exit took up to 183 s.
 
+### Table maintenance
+
+`work/jobs/maintain_tables.py` merges small files, removes table versions that neither the last three published runs nor the audit tags need, and deletes unused files more than a day old. Its first run on the curated tables took 71 s (`work/evidence/maintain_tables.txt`):
+
+| Query / stage | Before | After | Change |
+|---|---|---|---|
+| All curated tables on disk | 8,376 MiB | 1,745 MiB | **−79%** |
+| Events: versions, files on disk | 25 versions, 310 files, 7,760 MiB | 2 versions, 94 files, 1,603 MiB | −79% of disk |
+| Order lines: versions, files on disk | 49 versions, 127 files, 529 MiB | 5 versions, 29 files, 120 MiB | −77% of disk |
+| Run log, reconciliation, rejected rows: files read | 160 | 3 | −98% |
+| Promotion table: files read for 74 rows | 63 | 1 | −98% |
+
+- **Nothing readers see changed.** Every row of the six result tables gave the same fingerprint before and after, and the audit tags still give GHS 6,359,239,344.68 and GHS 6,358,891,762.17.
+- **Unused files:** 32 old order line files that no remaining version used were deleted.
+- **Not merged:** six small event files, each alone in its partition, such as October 2026, which holds one day. There is nothing to merge them with.
+- **What it costs:** a rollback can now reach only the last three published runs. The runbook says so, and a test shows that an older run is refused rather than half-restored.
+- **Running it again** found only the run log's three new entries to merge.
+
 ## Caveats
 
 - Three runs are too few for a meaningful p95, so none is given.
