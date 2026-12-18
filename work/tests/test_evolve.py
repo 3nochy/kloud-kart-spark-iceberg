@@ -40,8 +40,8 @@ def files(lake, table):
             for row in lake.spark.table(f"{lake.name(table)}.files").collect()}
 
 
-def contents(lake, table):
-    return sorted(map(tuple, lake.read(table).collect()), key=str)
+def contents(lake, table, leaving_out=()):
+    return sorted(map(tuple, lake.read(table).drop(*leaving_out).collect()), key=str)
 
 
 def reasons(lake):
@@ -78,7 +78,7 @@ def test_nothing_changes_but_the_new_column(old_lake, export):
     before = [contents(old_lake, table) for table in (EVENTS, ORDER_LINES)]
     evolve(old_lake, export)
     assert contents(old_lake, EVENTS) == before[0]
-    assert [row[:8] + row[9:] for row in contents(old_lake, ORDER_LINES)] == before[1]
+    assert contents(old_lake, ORDER_LINES, leaving_out=["correction_reason"]) == before[1]
 
 
 def test_the_audit_versions_still_read_as_they_did(old_lake, export):

@@ -51,11 +51,11 @@ def test_reprocessing_any_month_gives_what_the_full_rebuild_gave(lake, export, m
 
 
 def test_files_of_other_months_are_not_rewritten(lake, export):
-    months_since_1970 = (2026 - 1970) * 12 + 2
-    before = [files_outside(lake, table, months_since_1970) for table in (EVENTS, ORDER_LINES)]
+    # Iceberg stores a month partition as the number of months since January 1970.
+    march = (MARCH.start.year - 1970) * 12 + MARCH.start.month - 1
+    before = [files_outside(lake, table, march) for table in (EVENTS, ORDER_LINES)]
     reprocess(lake, export, MARCH)
-    assert before == [files_outside(lake, table, months_since_1970)
-                      for table in (EVENTS, ORDER_LINES)]
+    assert before == [files_outside(lake, table, march) for table in (EVENTS, ORDER_LINES)]
 
 
 def test_a_new_order_status_reaches_the_table(lake, export):
@@ -85,7 +85,7 @@ def test_an_order_and_its_purchase_can_straddle_midnight_on_the_first(lake, expo
     just_before = datetime(2026, 5, 31, 23, 59, 40)
     write_parquet(export / "clickstream/ingest_date=2026-06-05/part-0.parquet",
                   NEW_EVENT_COLUMNS, purchase("KK-3", just_before, platform="new"))
-    june_view = purchase("other", datetime(2026, 6, 5, 9, 0), platform="new")[0]
+    june_view = purchase("KK-4", datetime(2026, 6, 5, 9, 0), platform="new")[0]
     write_parquet(export / "clickstream/ingest_date=2026-06-05/part-1.parquet",
                   NEW_EVENT_COLUMNS, [june_view])
     moved = {"order_ts": datetime(2026, 6, 1, 0, 0, 20)}

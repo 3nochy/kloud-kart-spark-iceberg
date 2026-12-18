@@ -97,6 +97,8 @@ def test_lines_of_one_order_are_not_mistaken_for_copies(clean_orders):
                  datetime(2025, 3, 1, 0, 0), id="first affected minute"),
     pytest.param("app", datetime(2025, 2, 28, 23, 59), date(2025, 3, 2),
                  datetime(2025, 2, 28, 23, 59), id="just before the fault began"),
+    pytest.param("app", datetime(2025, 6, 1, 18, 0), date(2025, 9, 2),
+                 datetime(2025, 6, 1, 17, 0), id="affected order sent three months late"),
     pytest.param("app", datetime(2026, 5, 1, 0, 30), date(2026, 5, 2),
                  datetime(2026, 4, 30, 23, 30), id="late April order in April's export"),
     pytest.param("app", datetime(2026, 5, 1, 0, 30), date(2026, 6, 2),

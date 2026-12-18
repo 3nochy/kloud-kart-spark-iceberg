@@ -175,6 +175,7 @@ def test_only_a_published_run_can_be_rolled_back_to(killed_before_publishing):
 
 def test_a_job_whose_terminal_was_closed_is_still_found(tmp_path, monkeypatch):
     job = tmp_path / "some_job.py"
+    # The job only has to stay alive while it is looked for; it is killed straight after.
     job.write_text("import time; time.sleep(60)")
     monkeypatch.setattr(recover, "JOB_FOLDER", f"{tmp_path}/")
     with subprocess.Popen([sys.executable, str(job)]) as process:
