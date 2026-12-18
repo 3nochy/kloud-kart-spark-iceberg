@@ -1,3 +1,4 @@
+import logging
 import os
 import time
 from datetime import date
@@ -57,10 +58,15 @@ def versions(lake, table):
     return lake.spark.table(f"{lake.name(table)}.snapshots").count()
 
 
-def test_small_files_are_merged_without_changing_any_row(lake):
+def test_small_files_are_merged_without_changing_any_row(lake, caplog):
     before, check_files = contents(lake), live_files(lake, RECONCILIATION)
+    # The job's own report on this table shows what the merge saw if the check fails.
+    caplog.set_level(logging.INFO, logger="kloudkart")
     maintain(lake)
-    assert check_files > 1 and live_files(lake, RECONCILIATION) == 1
+    report = [record.getMessage() for record in caplog.records
+              if record.getMessage().startswith(f"{RECONCILIATION}:")
+              or record.getMessage().startswith(f"{RECONCILIATION} ")]
+    assert check_files > 1 and live_files(lake, RECONCILIATION) == 1, report
     assert contents(lake) == before
 
 
