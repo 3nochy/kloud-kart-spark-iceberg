@@ -18,7 +18,7 @@ from kloudkart.contract import ContractError
 from kloudkart.corrections import count_applied, merge_corrections
 from kloudkart.months import Month
 from kloudkart.reconcile import Check, count_extra_copies, count_orders_far_from_purchase
-from kloudkart.runs import logger, record_checks, recorded_run, run_command
+from kloudkart.runs import logger, namespace_argument, record_checks, recorded_run, run_command
 from kloudkart.tables import EVENTS, ORDER_LINES, Lake, replace_events
 
 # An order and its purchase event can fall either side of midnight on the 1st.
@@ -117,7 +117,8 @@ def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data", type=Path, required=True, help="raw export folder")
     parser.add_argument("--month", type=Month.parse, required=True, help="such as 2026-03")
-    parser.add_argument("--namespace", default="curated", help="where the tables are")
+    parser.add_argument("--namespace", default="curated", type=namespace_argument,
+                        help="where the tables are")
     arguments = parser.parse_args()
     if not arguments.data.is_dir():
         parser.error(f"{arguments.data} is not a folder")

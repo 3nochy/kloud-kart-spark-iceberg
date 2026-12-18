@@ -1,3 +1,4 @@
+import argparse
 from datetime import datetime
 from decimal import Decimal
 
@@ -9,6 +10,7 @@ from pyspark.errors import PySparkException
 import rebuild_history
 from kloudkart.contract import ContractError
 from kloudkart.reconcile import ReconciliationError
+from kloudkart.runs import namespace_argument
 from kloudkart.tables import (EVENTS, ORDER_LINES, RECONCILIATION, REJECTED_ROWS, RUN_LOG, Lake)
 
 
@@ -130,3 +132,10 @@ def test_a_run_that_stops_leaves_the_published_tables_alone(
 
     assert [rows(lake.read(table)) for table in (EVENTS, ORDER_LINES)] == published
     assert statuses(lake)[-1] != "published"
+
+
+def test_namespace_argument_refuses_names_unsafe_in_table_names():
+    assert namespace_argument("trial_1") == "trial_1"
+    for unsafe in ["trial-1", "curated.events", "x; DROP", ""]:
+        with pytest.raises(argparse.ArgumentTypeError, match="letters, digits and underscores"):
+            namespace_argument(unsafe)

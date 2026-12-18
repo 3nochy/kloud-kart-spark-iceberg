@@ -17,7 +17,7 @@ from pyspark.sql import SparkSession
 from kloudkart import recovery
 from kloudkart.contract import ContractError
 from kloudkart.recovery import RecoveryError
-from kloudkart.runs import logger, recorded_run, run_command
+from kloudkart.runs import logger, namespace_argument, recorded_run, run_command
 from kloudkart.tables import Lake
 
 JOB_FOLDER = f"{Path(__file__).resolve().parent}/"
@@ -67,7 +67,8 @@ def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("action", choices=["status", "clean", "rollback"])
     parser.add_argument("--to-run", help="published run to go back to, for rollback")
-    parser.add_argument("--namespace", default="curated", help="where the tables are")
+    parser.add_argument("--namespace", default="curated", type=namespace_argument,
+                        help="where the tables are")
     arguments = parser.parse_args()
     if (arguments.action == "rollback") != bool(arguments.to_run):
         parser.error("--to-run is needed for rollback, and only for rollback")

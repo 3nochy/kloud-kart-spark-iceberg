@@ -1,5 +1,6 @@
 """What every job shares: starting Spark, recording how a run ended, and exit codes."""
 
+import argparse
 import logging
 import sys
 import time
@@ -14,6 +15,13 @@ from kloudkart.reconcile import Check, ReconciliationError, require_all
 from kloudkart.tables import RECONCILIATION, RUN_LOG, Lake
 
 logger = logging.getLogger("kloudkart")
+
+
+def namespace_argument(value: str) -> str:
+    """Accept a namespace only if it is safe to put into table names."""
+    if not value.isidentifier():
+        raise argparse.ArgumentTypeError("may only use letters, digits and underscores")
+    return value
 
 
 def log_status(lake: Lake, run_id: str, status: str, detail: str) -> None:

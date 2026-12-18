@@ -16,7 +16,7 @@ from kloudkart import recovery
 from kloudkart.contract import ContractError
 from kloudkart.maintenance import maintain
 from kloudkart.recovery import RecoveryError, existing_tables
-from kloudkart.runs import recorded_run, run_command
+from kloudkart.runs import namespace_argument, recorded_run, run_command
 from kloudkart.tables import DEFINITIONS, Lake
 from recover import jobs_running
 
@@ -46,7 +46,8 @@ def parse_arguments() -> argparse.Namespace:
                         help="published runs a rollback can still go back to")
     parser.add_argument("--stray-hours", type=float, default=24,
                         help="leave unused files younger than this, a write may own them")
-    parser.add_argument("--namespace", default="curated", help="where the tables are")
+    parser.add_argument("--namespace", default="curated", type=namespace_argument,
+                        help="where the tables are")
     arguments = parser.parse_args()
     if arguments.keep_runs < 1:
         parser.error("--keep-runs must be at least 1")

@@ -20,7 +20,7 @@ from kloudkart import cleaning, sources
 from kloudkart.contract import ContractError
 from kloudkart.corrections import count_applied
 from kloudkart.reconcile import Check
-from kloudkart.runs import logger, record_checks, recorded_run, run_command
+from kloudkart.runs import logger, namespace_argument, record_checks, recorded_run, run_command
 from kloudkart.tables import CATALOG, EVENTS, ORDER_LINES, Lake
 
 RECENT_DAYS = 90
@@ -108,7 +108,8 @@ def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data", type=Path, required=True,
                         help="raw export folder, for Finance's corrections")
-    parser.add_argument("--namespace", default="curated", help="where the tables are")
+    parser.add_argument("--namespace", default="curated", type=namespace_argument,
+                        help="where the tables are")
     arguments = parser.parse_args()
     if not arguments.data.is_dir():
         parser.error(f"{arguments.data} is not a folder")

@@ -14,7 +14,7 @@ from pyspark.sql import functions as F
 from kloudkart import promotions
 from kloudkart.contract import ContractError
 from kloudkart.reconcile import Check
-from kloudkart.runs import record_checks, recorded_run, run_command
+from kloudkart.runs import namespace_argument, record_checks, recorded_run, run_command
 from kloudkart.tables import (EVENTS, ORDER_LINES, PROMOTION_PERFORMANCE, PROMOTIONS, Lake,
                               replace_all)
 
@@ -59,7 +59,8 @@ def run(spark: SparkSession, namespace: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--namespace", default="curated", help="where the tables are")
+    parser.add_argument("--namespace", default="curated", type=namespace_argument,
+                        help="where the tables are")
     namespace = parser.parse_args().namespace
     return run_command("build_promotions", lambda spark: run(spark, namespace))
 

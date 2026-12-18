@@ -16,7 +16,8 @@ from kloudkart import cleaning, contract, sources
 from kloudkart.contract import RawExport
 from kloudkart.corrections import count_applied, describe_rejected, merge_for_audit
 from kloudkart.reconcile import Check, count_extra_copies, count_orders_far_from_purchase
-from kloudkart.runs import logger, record_checks, recorded_run, run_command
+from kloudkart.runs import (logger, namespace_argument, record_checks, recorded_run,
+                            run_command)
 from kloudkart.tables import (EVENTS, ORDER_LINES, PRODUCTS, PROMOTIONS, REJECTED_ROWS, Lake,
                               replace_all, replace_events)
 
@@ -101,13 +102,11 @@ def run(spark: SparkSession, data: Path, namespace: str) -> None:
 def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data", type=Path, required=True, help="raw export folder")
-    parser.add_argument("--namespace", default="curated",
+    parser.add_argument("--namespace", default="curated", type=namespace_argument,
                         help="where to build; use another name for a trial run")
     arguments = parser.parse_args()
     if not arguments.data.is_dir():
         parser.error(f"{arguments.data} is not a folder")
-    if not arguments.namespace.isidentifier():
-        parser.error("--namespace may only use letters, digits and underscores")
     return arguments
 
 
