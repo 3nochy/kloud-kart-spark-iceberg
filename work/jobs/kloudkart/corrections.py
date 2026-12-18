@@ -23,6 +23,7 @@ def merge_corrections(lake: Lake, corrections: DataFrame) -> None:
         ON line.order_id = fix.order_id AND line.line_no = fix.line_no
         WHEN MATCHED THEN UPDATE SET
             discount_ghs = fix.correct_discount_ghs,
+            correction_reason = fix.reason,
             revenue_ghs = CAST(line.quantity * line.unit_price_ghs
                                - fix.correct_discount_ghs AS DECIMAL(14, 2))
     """)
@@ -40,9 +41,10 @@ def merge_for_audit(lake: Lake, corrections: DataFrame) -> dict[str, int]:
 
 
 def count_applied(corrections: DataFrame, order_lines: DataFrame) -> int:
-    """Count corrections whose amount is now the one on the order line."""
+    """Count corrections whose amount and reason are now the ones on the order line."""
     return (order_lines.join(F.broadcast(corrections), LINE_KEY)
-            .filter("discount_ghs = correct_discount_ghs").count())
+            .filter("discount_ghs = correct_discount_ghs AND correction_reason = reason")
+            .count())
 
 
 def describe_rejected(rejected: DataFrame, run_id: str) -> DataFrame:

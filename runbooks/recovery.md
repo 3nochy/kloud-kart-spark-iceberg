@@ -101,6 +101,16 @@ docker compose exec -T spark spark-submit /home/jovyan/work/jobs/reprocess_month
 
 It takes about two and a half minutes. Only that month is replaced, and the job checks that every other month kept its row count before it publishes. Run one job at a time, because they share the same draft. Then run `build_promotions.py`, as in step 6.
 
+## Re-run the change to the table layout
+
+`evolve_tables.py` adds Finance's reasons to the order lines and moves the last 90 days of events to the layout split by category ([ADR-006](../decisions/ADR-006-add-the-reason-and-split-recent-events-by-category.md)). If it stops part-way, run it again. It takes about four minutes and does only what is still missing:
+
+```bash
+docker compose exec -T spark spark-submit /home/jovyan/work/jobs/evolve_tables.py --data /home/jovyan/data/history
+```
+
+The last line must say `published`. A rollback to a run from before this change leaves the reasons empty, so run it again afterwards. A full rebuild fills them in by itself.
+
 ## Roll back to a known-good version
 
 Use this when a run was published but its figures are wrong. It moves orders, events, products, promotions and rejected rows back together, so they always match.

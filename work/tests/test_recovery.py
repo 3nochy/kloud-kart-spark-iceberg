@@ -100,7 +100,7 @@ def test_cleaning_removes_what_a_killed_run_left_and_nothing_else(killed_before_
 
 
 def test_cleaning_removes_a_file_whose_write_was_cut_short(lake):
-    location = recovery.iceberg_table(lake, EVENTS).location().removeprefix("file:")
+    location = lake.iceberg_table(EVENTS).location().removeprefix("file:")
     partition = next(path for path in Path(location, "data").iterdir() if path.is_dir())
     (partition / "cut-short.parquet").write_bytes(b"PAR1 only the beginning")
     assert problems(lake) == ["events has leftovers: 1 unfinished file(s)"]

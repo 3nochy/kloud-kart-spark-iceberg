@@ -56,7 +56,7 @@ Each layout was written from the same events and asked the same three questions.
 - **What this buys:** Adwoa's 90-day question takes 2.2 seconds. Stored in tiny files like the ones the platform sends, it takes 19.8.
 - **What this costs:** The files are much smaller than the 128 MiB or more usually advised. At this size that costs nothing we could measure, but a table many times larger would want bigger files.
 - **What it costs the client if I am wrong:** Little. A layout can be changed on the existing table for new data, without rewriting the history. The cost would be slower questions until then.
-- **What would make me revisit this:** Most questions becoming about recent days and one category, or the live pipeline adding small files every few minutes.
+- **What would make me revisit this:** Most questions becoming about recent days and one category, or the live pipeline adding small files every few minutes. The first happened: [ADR-006](ADR-006-add-the-reason-and-split-recent-events-by-category.md) adds category to the events' partitioning.
 
 ## What this survives
 

@@ -13,6 +13,7 @@
 - **One month: target met.** The slowest of nine runs took 142 s, against a target of 180 s.
 - **The analyst's script fails at 3% of the history.** The same report in Spark finishes the full history in about 85 s.
 - **What made the difference** was moving the events between tasks once instead of twice. Changing Spark's settings alone saved at most 7 seconds.
+- **After Adwoa's change to category, both targets still hold, with less room.** The rebuild now takes 15 min 12 s and the slowest month 169 s. Questions about one category are twice as fast.
 - **No cluster is needed, today or at triple the volume.** A single-machine tool, DuckDB, finished both on 2 CPUs and 2 GB.
 - **At triple the volume, today's pipeline misses both targets.** A rebuild took 34 min 8 s and the slowest month 254 s.
 
@@ -175,9 +176,33 @@ The reconciliation code did not change. Its recount of the raw events, the same 
 
 Tiny files are what hurt: the same question takes nine times longer. Sorting did not make these questions faster, but it cut the data read by more than half. All eight layouts are in [ADR-003](decisions/ADR-003-store-events-by-month-in-three-sorted-files.md).
 
+### Splitting events by category, after the first build
+
+Adwoa's questions moved to the last 90 days by day and category. `work/jobs/evolve_tables.py` added category to the events' partitioning on the existing table and rewrote only July to October 2026: 10 of 74 files. Her questions on the curated table, median of three runs (`work/evidence/evolve_tables.txt`):
+
+| Query / stage | Before | After | Change |
+|---|---|---|---|
+| One category, 90 days | 1.52 s, 36.3 MiB read | 0.68 s, 5.0 MiB read | **−55%** |
+| All categories, 90 days, by day | 3.45 s, 35.8 MiB read | 2.83 s, 41.2 MiB read | −18% |
+| One day, by category | 0.49 s, 4.2 MiB read | 0.37 s, 13.7 MiB read | −24% |
+
+Day and category together, as worded in the request, could not be written: about 455 tiny files ran out of memory. Day alone made category questions slower. [ADR-006](decisions/ADR-006-add-the-reason-and-split-recent-events-by-category.md) has all four layouts.
+
+Writing by category made the jobs slower, because each task kept five files open at once. Sorting each slice by category first lets it write one file at a time:
+
+| Query / stage | Before | After | Change |
+|---|---|---|---|
+| Full rebuild, five files open | 1,045 s | 912 s, one file at a time | −13% |
+| Writing the events in that rebuild | 495 s, 92 s of memory clean-up | 429 s, 60 s of memory clean-up | −13% |
+| Temporary files written to disk in that rebuild | 2.6 GiB | 6.5 GiB | +150% |
+| One month, December 2025, five files open | 178 and 183 s | 125, 148 and 169 s | −18%, comparing medians |
+
+Against the layout before the change, the rebuild is 13% slower than the first day's 805 s, and the December month 32% slower than its 112 s. Both still meet their targets, but a month counted from command to exit took up to 183 s.
+
 ## Caveats
 
 - Three runs are too few for a meaningful p95, so none is given.
+- The runs after the change to category were made on another day. That morning, steps that the change did not touch were about 30% slower than before, so part of the slowdown may be the machine.
 - The first rebuild was run once. The same old method took 967 s inside it and 790 s when repeated a day later, so timings on this machine vary. The events step improved by 37% when both methods were run on the same day, and that is the fairer figure.
 - The same DuckDB clean-up at triple volume took from 14 to 27 minutes. The computer did not sleep or change power source during the slowest run, and I do not know why it was slower.
 - The triple export repeats existing shoppers and products, and Finance's corrections were not tripled. Real growth would look different.

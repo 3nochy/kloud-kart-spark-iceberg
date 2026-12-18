@@ -1,0 +1,115 @@
+== Before evolve_tables.py, 2026-12-18 07:13 UTC
+events: 14 columns, new files split by 1000: event_ts_month: month(7)
+order_lines: 16 columns, new files split by 1000: order_ts_month: month(11)
+events: 74 data files, 74 in layout 0
+order_lines: 24 data files, 24 in layout 0
+order line revenue at before_corrections: GHS 6,359,239,344.68
+order line revenue at after_corrections: GHS 6,358,891,762.17
+order line revenue at main: GHS 6,358,891,762.17
+90 days by day and category: 3.45 s, 35.8 MiB read, median of 3 after a warm-up
+one category, 90 days: 1.52 s, 36.3 MiB read, median of 3 after a warm-up
+one day by category: 0.49 s, 4.2 MiB read, median of 3 after a warm-up
+
+== evolve_tables.py
+2026-12-18 07:14:21,131 INFO evolve-20261218T071421Z started history
+2026-12-18 07:14:28,165 INFO changed order_lines: add column correction_reason string
+2026-12-18 07:14:28,166 INFO changed events: add partition field category
+2026-12-18 07:16:04,152 INFO corrected lines with their amount and reason: expected 1,884, found 1,884, ok
+2026-12-18 07:16:04,153 INFO lines with a reason but no correction: expected 0, found 0, ok
+2026-12-18 07:16:04,153 INFO lines changed apart from their reason: expected 0, found 0, ok
+2026-12-18 07:18:06,181 INFO 10 files of events since 2026-07-01 rewritten
+2026-12-18 07:18:06,371 INFO recent events after the rewrite: expected 16,352,051, found 16,352,051, ok
+2026-12-18 07:18:06,946 INFO evolve-20261218T071421Z published 226s
+exit 0, command to exit 245 s
+
+== After
+events: 14 columns, new files split by 1000: event_ts_month: month(7), 1001: category: identity(5)
+order_lines: 17 columns, new files split by 1000: order_ts_month: month(11)
+events: 84 data files, 64 in layout 0, 20 in layout 1
+order_lines: 24 data files, 24 in layout 0
+order lines with reason None: 5,087,595
+order lines with reason 'promo discount not recorded on app orders': 1,884
+order line revenue at before_corrections: GHS 6,359,239,344.68
+order line revenue at after_corrections: GHS 6,358,891,762.17
+order line revenue at main: GHS 6,358,891,762.17
+90 days by day and category: 2.83 s, 41.2 MiB read, median of 3 after a warm-up
+one category, 90 days: 0.68 s, 5.0 MiB read, median of 3 after a warm-up
+one day by category: 0.37 s, 13.7 MiB read, median of 3 after a warm-up
+events: 64 of 74 files kept unchanged
+  replaced, by month: {'2026-07': 3, '2026-08': 3, '2026-09': 3, '2026-10': 1}
+  written, by month and layout: {'2026-07 layout 1': 5, '2026-08 layout 1': 5, '2026-09 layout 1': 5, '2026-10 layout 1': 5}
+order_lines: 23 of 24 files kept unchanged
+  replaced, by month: {'2026-03': 1}
+  written, by month and layout: {'2026-03 layout 0': 1}
+
+== evolve_tables.py again
+2026-12-18 07:19:12,129 INFO evolve-20261218T071912Z started history
+2026-12-18 07:20:53,382 INFO corrected lines with their amount and reason: expected 1,884, found 1,884, ok
+2026-12-18 07:20:53,382 INFO lines with a reason but no correction: expected 0, found 0, ok
+2026-12-18 07:20:53,383 INFO lines changed apart from their reason: expected 0, found 0, ok
+2026-12-18 07:20:54,814 INFO events since 2026-07-01 are already in the new layout
+2026-12-18 07:20:54,815 INFO evolve-20261218T071912Z published 103s
+exit 0, command to exit 118 s
+
+== The pipeline after the change: full rebuild and one month into namespace layout_check
+2026-12-18 07:38:43,493 INFO events: raw less resent copies: expected 107,493,893, found 107,493,893, ok
+2026-12-18 07:38:43,494 INFO order lines: raw less repeated copies: expected 5,089,479, found 5,089,479, ok
+2026-12-18 07:38:43,494 INFO corrections: raw less repeats and rejected: expected 1,884, found 1,884, ok
+2026-12-18 07:38:43,494 INFO purchase events match order lines: expected 5,089,479, found 5,089,479, ok
+2026-12-18 07:38:43,494 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-18 07:38:52,107 INFO rebuild-20261218T072126Z published 1045s
+rebuild: exit 0, command to exit 1060 s
+2026-12-18 07:42:12,423 INFO month-20261218T073914Z published 178s
+month 2025-12 run 1: command to exit 200 s
+2026-12-18 07:45:37,277 INFO month-20261218T074234Z published 183s
+month 2025-12 run 2: command to exit 205 s
+
+== The month runs above were stopped after run 2 by a power cut. The write was then changed so each task writes one category file at a time instead of five at once. Same runs again:
+2026-12-18 14:58:34,797 INFO events: raw less resent copies: expected 107,493,893, found 107,493,893, ok
+2026-12-18 14:58:34,797 INFO order lines: raw less repeated copies: expected 5,089,479, found 5,089,479, ok
+2026-12-18 14:58:34,798 INFO corrections: raw less repeats and rejected: expected 1,884, found 1,884, ok
+2026-12-18 14:58:34,798 INFO purchase events match order lines: expected 5,089,479, found 5,089,479, ok
+2026-12-18 14:58:34,798 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-18 14:58:40,445 INFO rebuild-20261218T144328Z published 912s
+rebuild: command to exit 925 s
+2026-12-18 15:01:43,493 INFO month-20261218T145854Z published 169s
+month 2025-12 run 1: command to exit 183 s
+2026-12-18 15:04:27,643 INFO month-20261218T150159Z published 148s
+month 2025-12 run 2: command to exit 164 s
+2026-12-18 15:06:45,710 INFO month-20261218T150440Z published 125s
+month 2025-12 run 3: command to exit 138 s
+== Does a rebuild give what the change gave the curated tables?
+events: curated after the change 107,493,893 rows, rebuilt 107,493,893 rows, identical
+order_lines: curated after the change 5,089,479 rows, rebuilt 5,089,479 rows, identical
+curated.events: 84 files, average 16.6 MiB
+layout_check.events: 369 files, average 4.0 MiB
+
+== Spark's stages, rebuild with five files open (07:21) and then one file at a time (14:43)
+task slots: 4
+rebuild_history local-1797578479946
+Spark session: 1053 s
+
+MiB unless stated. Spill is bytes written to disk.
+stage  start  secs tasks   input shuf in shuf out   spill  output  gc s median s slowest largest  where
+   60     99   156   303      23       0     7132       0       0    32     0.39   77.8x    1.0x  $anonfun$withThreadLocalCaptured$2
+   62    255   495    78       0    7132        0     157    1480    92    25.87    2.0x    1.7x  overwrite
+   66    755    29   132       3       0        0       0       0     5     0.78    3.3x    1.4x  first
+   76    791    48   111       2       0        5       0       0    28     1.64    2.0x    1.4x  collect
+   91    855    84   303      23       0     1159     652       0     4     0.28   72.3x    1.0x  first
+   93    940    64    20       0    1159        0    1842       0     2    12.67    1.1x    1.0x  first
+all stages: input 96, shuffle written 9,135, spill 2,651, task time 4,014 s, of which GC 179 s
+
+task slots: 4
+rebuild_history local-1797605002013
+Spark session: 919 s
+
+MiB unless stated. Spill is bytes written to disk.
+stage  start  secs tasks   input shuf in shuf out   spill  output  gc s median s slowest largest  where
+   60     95   165   303      23       0     8191       0       0    26     0.42   81.7x    1.0x  $anonfun$withThreadLocalCaptured$2
+   62    259   429    78       0    8191        0    4211    1481    60    21.55    2.1x    1.7x  overwrite
+   66    692    20   133       3       0        0       0       0     5     0.54    3.8x    1.4x  first
+   76    717    36   112       2       0        5       0       0    21     1.24    2.8x    1.4x  collect
+   91    763    68   303      23       0     1159     652       0     4     0.23   70.9x    1.0x  first
+   93    831    54    20       0    1159        0    1842       0     1    10.22    1.3x    1.0x  first
+all stages: input 96, shuffle written 10,195, spill 6,705, task time 3,508 s, of which GC 130 s
+

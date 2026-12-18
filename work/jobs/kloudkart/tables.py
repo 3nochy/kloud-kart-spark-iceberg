@@ -66,6 +66,15 @@ DEFINITIONS = {
     ) USING iceberg""",
 }
 
+# Asked for once the first build was working (ADR-006). They are applied to tables in
+# place, and to new namespaces after creating them, so every lake ends up the same.
+# Each is (table, what to look for, change): it is skipped where already made.
+LATER_CHANGES = [
+    (ORDER_LINES, "column correction_reason", "ADD COLUMN correction_reason STRING"
+     " COMMENT 'Finance''s reason, on corrected lines only' AFTER discount_ghs"),
+    (EVENTS, "partition category", "ADD PARTITION FIELD category"),
+]
+
 
 @dataclass(frozen=True)
 class Lake:
@@ -90,6 +99,27 @@ class Lake:
         self.spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {CATALOG}.{self.namespace}")
         for table, definition in DEFINITIONS.items():
             self.spark.sql(f"CREATE TABLE IF NOT EXISTS {self.name(table)} {definition}")
+        self.make_later_changes()
+
+    def iceberg_table(self, table: str):
+        return self.spark._jvm.org.apache.iceberg.spark.Spark3Util.loadIcebergTable(
+            self.spark._jsparkSession, self.name(table))
+
+    def has(self, table: str, feature: str) -> bool:
+        """Whether a table has a column or partition field, written as "column x"."""
+        kind, name = feature.split()
+        if kind == "column":
+            return name in self.read(table).columns
+        return name in [field.name() for field in self.iceberg_table(table).spec().fields()]
+
+    def make_later_changes(self) -> list[str]:
+        """Change the tables' columns and partitions where needed. Rewrites no data."""
+        made = []
+        for table, feature, change in LATER_CHANGES:
+            if not self.has(table, feature):
+                self.spark.sql(f"ALTER TABLE {self.name(table)} {change}")
+                made.append(f"{table}: {change.split(' COMMENT')[0].lower()}")
+        return made
 
     def is_built(self) -> bool:
         return self.spark.catalog.tableExists(self.name(RUN_LOG))
@@ -122,8 +152,9 @@ def replace_all(frame: DataFrame, table_name: str) -> None:
 def replace_events(frame: DataFrame, table_name: str, condition: str = "true") -> None:
     """Replace the events that meet the condition, in one commit.
 
-    Cleaned events are already grouped for writing, one file to a task, so
-    Iceberg is told not to shuffle them a second time.
+    Cleaned events are already grouped for writing, each task's rows sorted by
+    category and time, so Iceberg is told not to shuffle them a second time and
+    to close each file before starting the next.
     """
     (frame.writeTo(table_name).option("distribution-mode", "none")
-     .option("fanout-enabled", "true").overwrite(F.expr(condition)))
+     .option("fanout-enabled", "false").overwrite(F.expr(condition)))

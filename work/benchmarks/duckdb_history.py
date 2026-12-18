@@ -117,7 +117,7 @@ def clean_orders(db: duckdb.DuckDBPyConnection, data: Path) -> None:
         SELECT order_id, line_no,
                nullif(regexp_extract(customer_id, '^C?([0-9]+)$', 1), '')::BIGINT AS customer_id,
                product_id, category, quantity, unit_price_ghs, discount_ghs,
-               {REVENUE_GHS} AS revenue_ghs, promo_code,
+               reason AS correction_reason, {REVENUE_GHS} AS revenue_ghs, promo_code,
                CASE WHEN {clock} THEN recorded_order_ts - INTERVAL 1 HOUR
                     ELSE recorded_order_ts END AS order_ts,
                recorded_order_ts, channel, city, status, export_date

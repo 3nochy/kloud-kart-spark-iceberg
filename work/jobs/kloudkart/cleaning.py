@@ -14,8 +14,9 @@ EVENT_COLUMNS = ["event_id", "session_id", "customer_id", "product_id", "categor
                  "event_type", "event_ts", "price_ghs", "device", "city", "referrer",
                  "order_id", "app_version", "platform"]
 ORDER_COLUMNS = ["order_id", "line_no", "customer_id", "product_id", "category", "quantity",
-                 "unit_price_ghs", "discount_ghs", "revenue_ghs", "promo_code", "order_ts",
-                 "recorded_order_ts", "channel", "city", "status", "export_date"]
+                 "unit_price_ghs", "discount_ghs", "correction_reason", "revenue_ghs",
+                 "promo_code", "order_ts", "recorded_order_ts", "channel", "city", "status",
+                 "export_date"]
 
 # App orders placed from 1 March 2025 to 30 April 2026 were recorded an hour late
 # (F-01). The last affected export separates them from genuine orders placed just
@@ -67,11 +68,13 @@ def add_category(frame: DataFrame, products: DataFrame) -> DataFrame:
 def keep_one_copy(events: DataFrame) -> DataFrame:
     """Keep one row per event id, moving the data between tasks only once.
 
-    Resent events are exact copies, so both copies fall in the same slice. A copy
-    with a different time would survive here, and the reconciliation would stop
-    the run.
+    Resent events are exact copies, so both copies fall in the same slice and
+    category. A copy with a different time would survive here, and the
+    reconciliation would stop the run. Each task's rows come out sorted by
+    category, then time, so it can write one file at a time (ADR-006).
     """
-    copies = Window.partitionBy("slice", "event_ts", "event_id").orderBy("event_id")
+    copies = (Window.partitionBy("slice", "category", "event_ts", "event_id")
+              .orderBy("event_id"))
     return (events.withColumn("slice", F.expr(SLICE_OF_EVENT))
             .repartitionById(EVENT_TASKS, "slice")
             .withColumn("copy", F.row_number().over(copies))
@@ -81,8 +84,8 @@ def keep_one_copy(events: DataFrame) -> DataFrame:
 def clean_events(old_events: DataFrame, new_events: DataFrame,
                  products: DataFrame) -> DataFrame:
     """One row per event, whichever platform sent it and however often (F-07)."""
-    events = keep_one_copy(combine_events(old_events, new_events))
-    return add_category(events, products).select(EVENT_COLUMNS)
+    events = add_category(combine_events(old_events, new_events), products)
+    return keep_one_copy(events).select(EVENT_COLUMNS)
 
 
 def keep_newest_copy(orders: DataFrame) -> DataFrame:
@@ -108,7 +111,9 @@ def clean_orders(orders: DataFrame, products: DataFrame) -> DataFrame:
         "CAST(nullif(regexp_extract(customer_id, '^C?([0-9]+)$', 1), '') AS BIGINT)")
     cleaned = (correct_app_clock(keep_newest_copy(orders))
                .withColumn("customer_id", customer_number)
-               .withColumn("revenue_ghs", F.expr(REVENUE_GHS)))
+               .withColumn("revenue_ghs", F.expr(REVENUE_GHS))
+               # Finance's corrections fill this in; every other line keeps it empty.
+               .withColumn("correction_reason", F.lit(None).cast("string")))
     return add_category(cleaned, products).select(ORDER_COLUMNS)
 
 

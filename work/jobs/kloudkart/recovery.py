@@ -106,14 +106,9 @@ def abandoned_versions(lake: Lake, table: str) -> list[int]:
     return sorted(parent_of.keys() - in_use)
 
 
-def iceberg_table(lake: Lake, table: str):
-    return lake.spark._jvm.org.apache.iceberg.spark.Spark3Util.loadIcebergTable(
-        lake.spark._jsparkSession, lake.name(table))
-
-
 def uncommitted_files(lake: Lake, table: str) -> list[Path]:
     """Data files on disk that no version of the table knows, as a killed write leaves."""
-    folder = Path(iceberg_table(lake, table).location().removeprefix("file:")) / "data"
+    folder = Path(lake.iceberg_table(table).location().removeprefix("file:")) / "data"
     known = {row.file_path.removeprefix("file:") for row in
              lake.spark.table(f"{lake.name(table)}.all_files").select("file_path").collect()}
     return sorted(path for path in folder.rglob("*.parquet")
@@ -138,7 +133,7 @@ def remove_leftovers(lake: Lake, table: str) -> None:
         # Iceberg's SQL procedure refuses files under a day old, to protect writes
         # still in progress. Here the caller has made sure there are none.
         (lake.spark._jvm.org.apache.iceberg.spark.actions.SparkActions
-         .get(lake.spark._jsparkSession).deleteOrphanFiles(iceberg_table(lake, table))
+         .get(lake.spark._jsparkSession).deleteOrphanFiles(lake.iceberg_table(table))
          .olderThan(lake.spark._jvm.System.currentTimeMillis()).execute())
         logger.info("%s: %s unfinished file(s) removed", table, len(files))
 
