@@ -65,7 +65,7 @@ Every job exits with 0 when it published and 1 when a check stopped it. Nothing 
 docker compose exec spark bash /home/jovyan/work/tests/run.sh -q
 ```
 
-124 tests, 11 to 25 minutes depending on the machine's load (`work/evidence/test_summary.txt`). They build small exports of their own and cover cleaning, the data checks, rebuilds, month runs, corrections, promotions, recovery, the mid-lab changes and maintenance.
+125 tests, 11 to 25 minutes depending on the machine's load (`work/evidence/test_summary.txt`). They build small exports of their own and cover cleaning, the data checks, rebuilds, month runs, corrections, promotions, recovery, the mid-lab changes and maintenance.
 
 ## How it works
 
@@ -75,6 +75,13 @@ docker compose exec spark bash /home/jovyan/work/tests/run.sh -q
 4. **Publish.** Readers move to the new version in one step. The run log, `lake.curated.run_log`, records when each run started and whether it published, so a run that stopped part-way is easy to find.
 
 Errors from the checks are caught in one place, `run_command` in `work/jobs/kloudkart/runs.py`, which logs them and sets the exit code. Anything else stops the job with Python's own error and leaves the draft unpublished.
+
+## Results in brief
+
+- **The analyst's script fails at 3% of the history.** Its 2 GB container is killed for running out of memory at scale 0.03. The same report in Spark covers the full history in about 85 s.
+- **Both time targets are met.** A full rebuild takes 15 min 12 s, against 20 minutes. The slowest of the measured month runs took 169 s, against 3 minutes. Moving the events between tasks once instead of twice cut the first rebuild from 23 min 21 s. Changing Spark's settings alone saved at most 7 seconds.
+- **Every raw row is accounted for.** 107,923,388 raw events become 107,493,893 curated ones and 5,310,290 raw order lines become 5,089,479. The differences are copies, 429,495 resent events and 220,811 repeated order lines, and each check is kept in `lake.curated.reconciliation`. Finance's 1,884 corrections all apply to one promotion, FS2603A in March 2026, whose revenue was 14.1% too high before them.
+- **No cluster is needed, today or at triple the volume.** DuckDB, a free single-machine tool, cleaned the tripled history on 2 CPUs and 2 GB in 23 min 39 s. At triple the volume, today's Spark pipeline misses both targets: a rebuild took 34 min 8 s and the slowest month 254 s. Before volume triples, the machine needs to be faster, or the heavy cleaning should move to DuckDB.
 
 ## Design decisions
 

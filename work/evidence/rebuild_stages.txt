@@ -1,3 +1,5 @@
+python work/benchmarks/stage_report.py on the Spark event logs of two full rebuilds: 2026-12-16 19:04 UTC and 2026-12-17 10:34 UTC.
+
 == First full rebuild, two shuffles
 task slots: 4
 rebuild_history local-1797447894420
