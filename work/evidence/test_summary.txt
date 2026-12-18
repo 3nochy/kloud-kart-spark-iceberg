@@ -1,2 +1,2 @@
 docker compose exec -T spark bash /home/jovyan/work/tests/run.sh -q, 2026-12-18
-125 passed, 1 warning in 1311.95s (0:21:51)
+126 passed, 1 warning in 839.02s (0:13:59)

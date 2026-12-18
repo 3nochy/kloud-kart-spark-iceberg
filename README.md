@@ -38,7 +38,9 @@ docker compose exec spark bash -c 'python /home/jovyan/tools/generate_history.py
 docker compose exec spark bash -c 'python /home/jovyan/tools/generate_history.py --cohort "$COHORT" --out /home/jovyan/data/history'
 ```
 
-The full history takes 20 to 40 minutes to generate. The raw exports are never changed: to confirm, compare them with the checksums taken before any work began.
+The full history takes 20 to 40 minutes to generate. Every number in this repository comes from the cohort `cohort_1`: the history at full scale, and the `dev` copy at scale 0.02.
+
+The raw exports are never changed. Their checksums were taken before any work began (commit `1660a02`), by running `find . -type f | LC_ALL=C sort | xargs -d "\n" sha256sum > /home/jovyan/work/evidence/raw_history.sha256` inside `/home/jovyan/data/history`. To confirm they still match:
 
 ```bash
 docker compose exec spark bash -c 'cd /home/jovyan/data/history && sha256sum --quiet -c /home/jovyan/work/evidence/raw_history.sha256 && echo unchanged'
@@ -60,7 +62,7 @@ docker compose exec spark bash -c 'cd /home/jovyan/data/history && sha256sum --q
 | Check whether runs finished, clean up or roll back | `docker compose exec spark spark-submit /home/jovyan/work/jobs/recover.py status` | Under 1 min |
 | Apply the mid-lab changes to tables built before them | `docker compose exec spark spark-submit /home/jovyan/work/jobs/evolve_tables.py --data /home/jovyan/data/history` | About 4 min |
 
-Run the promotion table after a rebuild or a month run. `evolve_tables.py` is needed only once on old tables. A new rebuild applies the same changes itself. Add `--namespace trial` to any job to work on a separate copy, for example with the small `dev` export.
+Run the promotion table after a rebuild or a month run. The jobs do not enforce this order, but `recover.py status` lists when each table was last published, so a promotion table older than the events shows there. `evolve_tables.py` is needed only once on old tables. A new rebuild applies the same changes itself. Add `--namespace trial` to any job to work on a separate copy, for example with the small `dev` export.
 
 Every job exits with 0 when it published and 1 when a check stopped it. Nothing is published until every check has passed. [runbooks/recovery.md](runbooks/recovery.md) explains what to do when a job stops.
 
@@ -70,7 +72,7 @@ Every job exits with 0 when it published and 1 when a check stopped it. Nothing 
 docker compose exec spark bash /home/jovyan/work/tests/run.sh -q
 ```
 
-125 tests, 11 to 25 minutes depending on the machine's load (`work/evidence/test_summary.txt`). They build small exports of their own and cover cleaning, the data checks, rebuilds, month runs, corrections, promotions, recovery, the mid-lab changes and maintenance.
+126 tests, 11 to 25 minutes depending on the machine's load (`work/evidence/test_summary.txt`). `run.sh` installs the one test dependency, pytest 9.2.0, pinned in `work/requirements-dev.txt`, so the first run needs a network connection. They build small exports of their own and cover cleaning, the data checks, rebuilds, month runs, corrections, promotions, recovery, the mid-lab changes and maintenance.
 
 ## How it works
 
@@ -85,8 +87,8 @@ Errors from the checks are caught in one place, `run_command` in `work/jobs/klou
 
 - **The analyst's script fails at 3% of the history.** Its 2 GB container is killed for running out of memory at scale 0.03. The same report in Spark covers the full history in about 85 s.
 - **Both time targets are met.** A full rebuild takes 15 min 12 s, against 20 minutes. The slowest of the measured month runs took 169 s, against 3 minutes. Moving the events between tasks once instead of twice cut the first rebuild from 23 min 21 s. Changing Spark's settings alone saved at most 7 seconds.
-- **Every raw row is accounted for.** 107,923,388 raw events become 107,493,893 curated ones and 5,310,290 raw order lines become 5,089,479. The differences are copies, 429,495 resent events and 220,811 repeated order lines, and each check is kept in `lake.curated.reconciliation`. Finance's 1,884 corrections all apply to one promotion, FS2603A in March 2026, whose revenue was 14.1% too high before them.
-- **No cluster is needed, today or at triple the volume.** DuckDB, a free single-machine tool, cleaned the tripled history on 2 CPUs and 2 GB in 23 min 39 s. At triple the volume, today's Spark pipeline misses both targets: a rebuild took 34 min 8 s and the slowest month 254 s. Before volume triples, the machine needs to be faster, or the heavy cleaning should move to DuckDB.
+- **Every raw row is accounted for.** 107,923,388 raw events become 107,493,893 curated ones and 5,310,290 raw order lines become 5,089,479. The differences are copies: 107,923,388 − 429,495 resent events = 107,493,893, and 5,310,290 − 220,811 repeated order lines = 5,089,479. Each check is kept in `lake.curated.reconciliation`. Finance's 1,884 corrections all apply to one promotion, FS2603A in March 2026, whose revenue was 14.1% too high before them.
+- **No cluster is needed, today or at triple the volume.** DuckDB, a free single-machine tool, cleaned the tripled history on 2 CPUs and 2 GB in 23 min 39 s (one run), and on 4 CPUs and 6 GB in 14 to 27 minutes (three runs). At triple the volume, today's Spark pipeline misses both targets: a rebuild took 34 min 8 s (one run) and the slowest of three month runs 254 s. Before volume triples, the machine needs to be faster, or the heavy cleaning should move to DuckDB.
 
 ## Design decisions
 
@@ -110,7 +112,8 @@ improvement.md            the break-even margin
 runtime_report.md         measurements: Pandas failure, tuning, layouts, one machine or a cluster
 decisions/                ADR-001 to ADR-006
 runbooks/recovery.md      how to recover from a failed or wrong run
-Resources/                the lab's environment, generator and the analyst's script, unchanged
+Resources/                the lab's environment, generator and the analyst's script, unchanged;
+                          spark-defaults.conf puts the tables in /home/jovyan/lake/warehouse
 work/
   jobs/                   the batch jobs
     kloudkart/            code the jobs share
@@ -118,8 +121,10 @@ work/
   profiling/              scripts behind data_findings.md
   benchmarks/             scripts behind runtime_report.md and ADR-003, ADR-005, ADR-006
   evidence/               saved outputs of every run quoted in the documents
-  requirements-dev.txt    test dependency
+  requirements-dev.txt    test dependency, pytest 9.2.0
 ```
+
+`postmortems/` is not in the tree because no incident drill has taken place yet.
 
 ## Deliverables
 
@@ -130,7 +135,7 @@ work/
 - Memo to Nana: [client_memo.md](client_memo.md)
 - Improvement beyond the brief: [improvement.md](improvement.md)
 - Recovery runbook: [runbooks/recovery.md](runbooks/recovery.md)
-- Post-mortems: one per incident drill, in `postmortems/`. The drills are unannounced, so this folder is added within a day of each one.
+- Post-mortems: one per incident drill, in `postmortems/`. No drill has taken place yet; the drills are unannounced, and each post-mortem is added within a day of its drill.
 
 ## Order of work
 
