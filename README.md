@@ -44,6 +44,11 @@ The full history takes 20 to 40 minutes to generate. The raw exports are never c
 docker compose exec spark bash -c 'cd /home/jovyan/data/history && sha256sum --quiet -c /home/jovyan/work/evidence/raw_history.sha256 && echo unchanged'
 ```
 
+## Security and data
+
+- **Ports:** JupyterLab (8888), the Spark UI (4040, 4041) and the history server (18080) are bound to `127.0.0.1` in `Resources/docker-compose.yml`, so only this computer can reach them. JupyterLab will not start without `JUPYTER_TOKEN`, which lives only in the git-ignored `.env`.
+- **Customer data:** the exports are generated from the cohort name, not taken from real shoppers. They identify a customer only by a number and a city, with no names, emails or phone numbers. A few customer numbers appear in the findings, such as 100001, the wholesale-like buyer. No raw export or table file is committed: `.gitignore` excludes every Parquet file.
+
 ## Run the pipeline
 
 | Step | Command | Time |
