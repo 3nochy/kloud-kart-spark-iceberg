@@ -5,6 +5,7 @@
 - Rebuild the full curated history in under 20 minutes.
 - Reprocess one month in under 3 minutes without touching the others.
 - Find where the analyst's current script stops working on her 2 GB laptop.
+- Find out whether the work needs a cluster, today and at triple the volume.
 
 ## Summary
 
@@ -12,6 +13,8 @@
 - **One month: target met.** The slowest of nine runs took 142 s, against a target of 180 s.
 - **The analyst's script fails at 3% of the history.** The same report in Spark finishes the full history in about 85 s.
 - **What made the difference** was moving the events between tasks once instead of twice. Changing Spark's settings alone saved at most 7 seconds.
+- **No cluster is needed, today or at triple the volume.** A single-machine tool, DuckDB, finished both on 2 CPUs and 2 GB.
+- **At triple the volume, today's pipeline misses both targets.** A rebuild took 34 min 8 s and the slowest month 254 s.
 
 ## Method
 
@@ -21,9 +24,11 @@
 - **What was timed in Pandas:** the analyst's script, unchanged, from container start to exit. A failed run is timed until it was killed.
 - **Stage figures:** read from Spark's event logs, the same source as the Spark UI and history server, with `work/benchmarks/stage_report.py`.
 - **Data:** exports generated for the same cohort at different scales. Scale 0.02 covers the same two years and promotions as the full history, with about 2% of the traffic.
+- **Triple volume:** the lab's generator stops at twice the volume, so `work/benchmarks/make_triple.py` copies every event and order twice more with new ids. Each day and each sale is three times as busy, in 27,762 files.
+- **DuckDB:** version 2.0.1, run inside the same two containers with the same limits.
 - **Runs:** stated in each table. File caches were not cleared between runs.
 - **Peak memory:** the operating system's highest recorded use for the process. In Pandas it was sampled about five times a second.
-- **How to reproduce:** `work/benchmarks/pandas_baseline.sh 0.0275 3`, `work/benchmarks/tune_events.sh` and `work/benchmarks/file_layouts.py`. Every Pandas run is in `work/evidence/pandas_baseline.csv`.
+- **How to reproduce:** `work/benchmarks/pandas_baseline.sh 0.0275 3`, `work/benchmarks/tune_events.sh` and `work/benchmarks/file_layouts.py`. The comparison with DuckDB is `work/benchmarks/single_machine.sh`. Every Pandas run is in `work/evidence/pandas_baseline.csv`.
 
 ## Results
 
@@ -93,7 +98,39 @@ At 560 bytes per event, the full history would need about 56 GiB just to hold th
 
 Spark finishes because each task reads part of the files, keeps only the rows inside a promotion and forgets the rest. Only 3 MiB ever has to move between tasks. Pandas holds every row and column at once.
 
-This is not yet proof that a distributed tool is needed. Spark also had three times the memory, and other single-machine tools can read in pieces too. That comparison comes next.
+This does not prove that a distributed tool is needed. Spark had three times the memory, and other single-machine tools can read in pieces too.
+
+### One machine or a cluster
+
+DuckDB did the same work with the same rules. Its tables were identical to Spark's on every row, at both volumes.
+
+| Scenario | Runs | Median | p95 | Worst | Target met? |
+|---|---|---|---|---|---|
+| **Today:** report, DuckDB, 2 CPUs and 2 GB | 3 | 16 s | – | 16 s | No target |
+| Today: report, DuckDB, 4 CPUs and 6 GB | 3 | 10 s | – | 12 s | No target |
+| Today: report, Spark | 3 | 85 s | – | 94 s | No target |
+| Today: clean-up, DuckDB, 2 CPUs and 2 GB | 1 | 7 min 42 s | – | 7 min 42 s | Yes |
+| Today: clean-up, DuckDB, 4 CPUs and 6 GB | 4 | 3 min 51 s | – | 3 min 53 s | Yes |
+| **Triple:** report, DuckDB, 2 CPUs and 2 GB | 3 | 28 s | – | 82 s | No target |
+| Triple: report, DuckDB, 4 CPUs and 6 GB | 3 | 42 s | – | 48 s | No target |
+| Triple: report, Spark | 3 | 176 s | – | 216 s | No target |
+| Triple: clean-up, DuckDB, 2 CPUs and 2 GB | 1 | 23 min 39 s | – | 23 min 39 s | **No** |
+| Triple: clean-up, DuckDB, 4 CPUs and 6 GB | 3 | 19 min 28 s | – | 27 min 17 s | **Not reliably**, two runs of three |
+| Triple: full rebuild, Spark | 1 | 34 min 8 s | – | 34 min 8 s | **No** |
+| Triple: one month, Spark, three months | 1 each | 250 s | – | 254 s | **No**, the target is 180 s |
+
+The machine was faster in the evening than in the afternoon, so these medians mix two speeds. The fairest comparison is the rebuilds run one after another on the same evening:
+
+| Same evening, 4 CPUs and 6 GB, 1 run each | Today | Triple | Growth | Temporary files, today | Temporary files, triple |
+|---|---|---|---|---|---|
+| Spark, publishing Iceberg tables | 691 s | 2,048 s | 3.0 times | 2.6 GiB | 17.1 GiB in total |
+| DuckDB, writing plain files | 165 s | 857 s | 5.2 times | None seen | 7.1 GiB at its largest |
+
+- **DuckDB is faster, but slows down sooner.** Its lead fell from 4.2 times to 2.4 times. At triple volume a month no longer fits in its memory, so it sorts through temporary files, which probably explains most of the extra time.
+- **Spark grows in step with the data.** Its four CPUs were busy about 97% of the time at triple, so it is limited by processing power, not by a few slow tasks.
+- **The two did not do equal work.** Spark also drafts, checks and publishes tables that can be rolled back. DuckDB only writes files.
+
+[ADR-005](decisions/ADR-005-run-on-one-machine-not-a-cluster.md) explains what this means for Kloud Kart.
 
 ## Before / after
 
@@ -142,6 +179,9 @@ Tiny files are what hurt: the same question takes nine times longer. Sorting did
 
 - Three runs are too few for a meaningful p95, so none is given.
 - The first rebuild was run once. The same old method took 967 s inside it and 790 s when repeated a day later, so timings on this machine vary. The events step improved by 37% when both methods were run on the same day, and that is the fairer figure.
+- The same DuckDB clean-up at triple volume took from 14 to 27 minutes. The computer did not sleep or change power source during the slowest run, and I do not know why it was slower.
+- The triple export repeats existing shoppers and products, and Finance's corrections were not tripled. Real growth would look different.
+- No cluster was run, and neither was a larger single machine.
 - Layout times were measured with files already in the computer's cache. They show processing, not disk speed.
 - Spark reports almost no bytes read for these files. "MiB read" therefore comes from the operating system's count for the Spark process.
 - The job counts the raw events a second time to check its own work. That takes about two minutes and was kept on purpose.

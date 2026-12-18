@@ -1,0 +1,176 @@
+Spark against DuckDB on one machine, at today's volume and at triple, 2026-12-17.
+Made with the commands in work/benchmarks/single_machine.sh, in two sittings: 14:40 to 16:15,
+then 20:22 to 22:26, when the remaining runs were done in a different order.
+The laptop-size report was stopped once at 16:15 and run again in the evening.
+"Pandas report" in the Spark lines means the comparison file, which here is DuckDB's report.
+Docker's container messages and pip's download retries were removed. Nothing else was.
+
+[make triple export] exit 0
+9,254 files became 27,762
+[duckdb, 4 CPUs 6 GB] exit 0
+2026-12-17 14:50 duckdb report history, 4 threads, limit 4GB: 9 s, peak memory 439 MiB
+[duckdb, 4 CPUs 6 GB] exit 0
+  orders cleaned at 17 s
+  events cleaned at 191 s
+  checks passed, orders written at 229 s
+2026-12-17 14:54 duckdb rebuild history, 4 threads, limit 4GB: 229 s, peak memory 4,051 MiB
+[duckdb, 2 CPUs 2 GB] exit 0
+2026-12-17 15:00 duckdb report history, 2 threads, limit 1200MB: 16 s, peak memory 341 MiB
+[duckdb, 4 CPUs 6 GB] exit 0
+2026-12-17 15:00 duckdb report history, 4 threads, limit 4GB: 12 s, peak memory 382 MiB
+[duckdb, 4 CPUs 6 GB] exit 0
+  orders cleaned at 20 s
+  events cleaned at 196 s
+  checks passed, orders written at 233 s
+2026-12-17 15:04 duckdb rebuild history, 4 threads, limit 4GB: 233 s, peak memory 4,197 MiB
+[duckdb, 2 CPUs 2 GB] exit 0
+2026-12-17 15:05 duckdb report history, 2 threads, limit 1200MB: 16 s, peak memory 378 MiB
+[duckdb, 4 CPUs 6 GB] exit 0
+2026-12-17 15:05 duckdb report history, 4 threads, limit 4GB: 10 s, peak memory 430 MiB
+[duckdb, 4 CPUs 6 GB] exit 0
+  orders cleaned at 16 s
+  events cleaned at 193 s
+  checks passed, orders written at 233 s
+2026-12-17 15:09 duckdb rebuild history, 4 threads, limit 4GB: 233 s, peak memory 4,025 MiB
+[duckdb, 2 CPUs 2 GB] exit 0
+2026-12-17 15:10 duckdb report history, 2 threads, limit 1200MB: 14 s, peak memory 361 MiB
+[duckdb, 2 CPUs 2 GB] exit 0
+  orders cleaned at 28 s
+  events cleaned at 375 s
+  checks passed, orders written at 462 s
+2026-12-17 15:21 duckdb rebuild history, 2 threads, limit 1200MB: 462 s, peak memory 1,417 MiB
+[duckdb, 4 CPUs 6 GB] exit 0
+2026-12-17 15:22 duckdb report triple, 4 threads, limit 4GB: 42 s, peak memory 480 MiB
+[duckdb, 4 CPUs 6 GB] exit 0
+  orders cleaned at 58 s
+  events cleaned at 982 s
+  checks passed, orders written at 1168 s
+2026-12-17 15:41 duckdb rebuild triple, 4 threads, limit 4GB: 1168 s, peak memory 4,269 MiB
+[duckdb, 2 CPUs 2 GB] exit 0
+2026-12-17 15:46 duckdb report triple, 2 threads, limit 1200MB: 82 s, peak memory 407 MiB
+[duckdb, 4 CPUs 6 GB] exit 0
+2026-12-17 15:47 duckdb report triple, 4 threads, limit 4GB: 48 s, peak memory 458 MiB
+[duckdb, 4 CPUs 6 GB] exit 0
+  orders cleaned at 71 s
+  events cleaned at 1216 s
+  checks passed, orders written at 1637 s
+2026-12-17 16:14 duckdb rebuild triple, 4 threads, limit 4GB: 1637 s, peak memory 4,254 MiB
+[spark, 4 CPUs 6 GB] exit 0
+2026-12-17 20:26 local-1797538955656 triple: 74 promotions in 216 s, Spark's peak memory 1,844 MiB, revenue 1,352,788,809.84
+promotions that differ from the Pandas report: 0 of 74
+[spark, 4 CPUs 6 GB] exit 0
+2026-12-17 20:29 local-1797539186397 triple: 74 promotions in 176 s, Spark's peak memory 2,760 MiB, revenue 1,352,788,809.84
+promotions that differ from the Pandas report: 0 of 74
+[spark, 4 CPUs 6 GB] exit 0
+2026-12-17 20:32 local-1797539372587 triple: 74 promotions in 157 s, Spark's peak memory 2,865 MiB, revenue 1,352,788,809.84
+promotions that differ from the Pandas report: 0 of 74
+[spark, 4 CPUs 6 GB] exit 0
+2026-12-17 20:32:26,497 INFO rebuild-20261217T203226Z started triple
+2026-12-17 20:32:56,150 INFO 27,765 files match their expected columns
+2026-12-17 20:34:24,689 INFO order lines drafted
+2026-12-17 20:34:51,024 INFO corrections: 1884 to apply, 5 rejected
+[919.062s][warning][gc,alloc] Executor task launch worker for task 26.0 in stage 62.0 (TID 2696): Retried waiting for GCLocker too often allocating 4194304 words
+2026-12-17 20:57:46,661 INFO events drafted
+2026-12-17 21:00:09,711 INFO drafts pass the row and price checks
+2026-12-17 21:06:24,828 INFO events: raw less resent copies: expected 322,481,679, found 322,481,679, ok
+2026-12-17 21:06:24,829 INFO order lines: raw less repeated copies: expected 15,268,437, found 15,268,437, ok
+2026-12-17 21:06:24,829 INFO corrections: raw less repeats and rejected: expected 1,884, found 1,884, ok
+2026-12-17 21:06:24,830 INFO purchase events match order lines: expected 15,268,437, found 15,268,437, ok
+2026-12-17 21:06:24,830 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 21:06:34,217 INFO rebuild-20261217T203226Z published 2048s
+[same tables at triple?] exit 0
+triple.events: Spark 322,481,679 rows, DuckDB 322,481,679 rows, identical
+triple.order_lines: Spark 15,268,437 rows, DuckDB 15,268,437 rows, identical
+[duckdb, 4 CPUs 6 GB] exit 0
+  orders cleaned at 42 s
+  events cleaned at 734 s
+  checks passed, orders written at 856 s
+2026-12-17 21:25 duckdb rebuild triple, 4 threads, limit 4GB: 857 s, peak memory 4,237 MiB
+[duckdb, 4 CPUs 6 GB] exit 0
+2026-12-17 21:25 duckdb report triple, 4 threads, limit 4GB: 25 s, peak memory 558 MiB
+[duckdb, 2 CPUs 2 GB] exit 0
+2026-12-17 21:29 duckdb report triple, 2 threads, limit 1200MB: 28 s, peak memory 422 MiB
+[duckdb, 2 CPUs 2 GB] exit 0
+2026-12-17 21:32 duckdb report triple, 2 threads, limit 1200MB: 28 s, peak memory 443 MiB
+[duckdb, 2 CPUs 2 GB] exit 0
+  orders cleaned at 54 s
+  events cleaned at 1227 s
+  checks passed, orders written at 1419 s
+2026-12-17 21:58 duckdb rebuild triple, 2 threads, limit 1200MB: 1419 s, peak memory 1,589 MiB
+Control: today's volume again, the same evening as the last triple runs
+[duckdb, 4 CPUs 6 GB] exit 0
+  orders cleaned at 11 s
+  events cleaned at 138 s
+  checks passed, orders written at 165 s
+2026-12-17 22:01 duckdb rebuild history, 4 threads, limit 4GB: 165 s, peak memory 4,072 MiB
+[spark, 4 CPUs 6 GB] exit 0
+2026-12-17 22:01:57,528 INFO rebuild-20261217T220157Z started history
+2026-12-17 22:02:09,794 INFO 9,257 files match their expected columns
+2026-12-17 22:02:46,375 INFO order lines drafted
+2026-12-17 22:03:03,010 INFO corrections: 1884 to apply, 5 rejected
+2026-12-17 22:10:14,314 INFO events drafted
+2026-12-17 22:11:02,681 INFO drafts pass the row and price checks
+2026-12-17 22:13:20,803 INFO events: raw less resent copies: expected 107,493,893, found 107,493,893, ok
+2026-12-17 22:13:20,803 INFO order lines: raw less repeated copies: expected 5,089,479, found 5,089,479, ok
+2026-12-17 22:13:20,804 INFO corrections: raw less repeats and rejected: expected 1,884, found 1,884, ok
+2026-12-17 22:13:20,804 INFO purchase events match order lines: expected 5,089,479, found 5,089,479, ok
+2026-12-17 22:13:20,804 INFO orders far from their purchase event: expected 0, found 0, ok
+2026-12-17 22:13:28,563 INFO rebuild-20261217T220157Z published 691s
+
+== Today's volume: do the two tools agree?
+curated.events: Spark 107,493,893 rows, DuckDB 107,493,893 rows, identical
+curated.order_lines: Spark 5,089,479 rows, DuckDB 5,089,479 rows, identical
+
+== One-month runs at triple volume
+[month at triple, 2026-03]
+2026-12-17 22:17:32,118 INFO events in other months: expected 307,627,425, found 307,627,425, ok
+2026-12-17 22:17:32,118 INFO order lines in other months: expected 14,566,878, found 14,566,878, ok
+2026-12-17 22:17:32,655 INFO month-20261217T221409Z published 203s
+exit 0, command to exit 217 s
+[month at triple, 2025-08]
+2026-12-17 22:21:59,824 INFO events in other months: expected 309,575,574, found 309,575,574, ok
+2026-12-17 22:21:59,824 INFO order lines in other months: expected 14,657,610, found 14,657,610, ok
+2026-12-17 22:22:00,465 INFO month-20261217T221746Z published 254s
+exit 0, command to exit 268 s
+[month at triple, 2025-12]
+2026-12-17 22:26:24,078 INFO events in other months: expected 302,125,626, found 302,125,626, ok
+2026-12-17 22:26:24,078 INFO order lines in other months: expected 14,304,381, found 14,304,381, ok
+2026-12-17 22:26:24,605 INFO month-20261217T222215Z published 250s
+exit 0, command to exit 264 s
+
+== DuckDB's temporary files during the evening rebuilds, sampled every 30 seconds
+today's volume: none seen in any sample
+triple: largest 7,307 MiB, seen in 27 samples from 21:11:56 to 21:25:04
+
+== Spark's stages in the evening rebuilds, today's volume then triple
+task slots: 4
+rebuild_history local-1797544910902
+Spark session: 699 s
+
+MiB unless stated. Spill is bytes written to disk.
+stage  start  secs tasks   input shuf in shuf out   spill  output  gc s median s slowest largest  where
+   60     85   117   303      23       0     7132       0       0    28     0.29   76.2x    1.0x  $anonfun$withThreadLocalCaptured$2
+   62    202   302    78       0    7132        0     157    1386    38    16.07    2.0x    1.7x  overwrite
+   66    508    17    73       1       0        0       0       0     3     0.81    2.6x    1.1x  first
+   76    529    23    73       1       0        3       0       0     6     1.21    2.4x    1.1x  collect
+   91    557    63   303      23       0     1159     652       0     4     0.20   74.1x    1.0x  first
+   93    620    44    20       0    1159        0    1842       0     1     8.89    1.1x    1.0x  first
+all stages: input 61, shuffle written 9,117, spill 2,651, task time 2,646 s, of which GC 91 s
+
+task slots: 4
+rebuild_history local-1797539540065
+Spark session: 2055 s
+
+MiB unless stated. Spill is bytes written to disk.
+stage  start  secs tasks   input shuf in shuf out   spill  output  gc s median s slowest largest  where
+    2     40    29     8       0       0      698     121       0     4    12.11    1.6x    1.4x  $anonfun$withThreadLocalCaptured$2
+    4     70    30    12       0     698      858       0       0     1     9.34    1.5x    1.0x  $anonfun$withThreadLocalCaptured$2
+    7    100    26     5       0     858        0       0     276     2    24.24    1.0x    1.1x  overwrite
+   60    169   356   908      68       0    21492       0       0    28     0.31   71.5x    1.0x  $anonfun$withThreadLocalCaptured$2
+   62    525  1002    78       0   21492        0   10070    2678    89    53.20    1.8x    1.7x  overwrite
+   66   1541    54    73       1       0        0       0       0    12     2.67    3.4x    1.1x  first
+   76   1603    66    73       1       0        4       0       0    17     3.30    2.1x    1.1x  collect
+   91   1676   175   908      68       0     3477    2003       0     9     0.20   89.8x    1.0x  first
+   93   1851   136    67       0    3477        0    5293       0     4     8.24    1.2x    1.0x  first
+  128   2014    19    24       0       0      130       0       0     0     0.79    2.3x    1.1x  $anonfun$withThreadLocalCaptured$2
+all stages: input 152, shuffle written 27,560, spill 17,487, task time 7,934 s, of which GC 180 s
