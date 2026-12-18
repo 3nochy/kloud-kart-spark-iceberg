@@ -66,13 +66,18 @@ DEFINITIONS = {
     ) USING iceberg""",
 }
 
-# Asked for once the first build was working (ADR-006). They are applied to tables in
-# place, and to new namespaces after creating them, so every lake ends up the same.
+# Made once the first build was working: the two requests in ADR-006, then the
+# break-even margin in improvement.md. They are applied to tables in place, and to
+# new namespaces after creating them, so every lake ends up the same.
 # Each is (table, what to look for, change): it is skipped where already made.
 LATER_CHANGES = [
     (ORDER_LINES, "column correction_reason", "ADD COLUMN correction_reason STRING"
      " COMMENT 'Finance''s reason, on corrected lines only' AFTER discount_ghs"),
     (EVENTS, "partition category", "ADD PARTITION FIELD category"),
+    (PROMOTION_PERFORMANCE, "column break_even_margin_pct", "ADD COLUMNS ("
+     "retail_discount_ghs DECIMAL(16, 2), ordinary_retail_discount_ghs DECIMAL(16, 2),"
+     " retail_discount_ghs_lift DECIMAL(16, 2), retail_discount_ghs_lift_pct DECIMAL(10, 1),"
+     " break_even_margin_pct DECIMAL(10, 1))"),
 ]
 
 

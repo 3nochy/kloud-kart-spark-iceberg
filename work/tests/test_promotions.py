@@ -136,6 +136,34 @@ def test_the_wholesale_customer_is_separated_and_pending_revenue_shown(performan
     assert result.pending_revenue_ghs == Decimal(5)
 
 
+def every_ordinary_week(revenue, discount="0.00"):
+    return [line(f"o{week}", SALE_START + timedelta(weeks=week), revenue,
+                 discount_ghs=Decimal(discount)) for week in (-4, -3, -2, -1, 1, 2, 3, 4)]
+
+
+def test_break_even_margin_is_the_extra_discount_over_the_extra_sales(performance):
+    # 100 of sales at list price, 20 of it given away; ordinary days sell 10.
+    result = performance(SALE, lines=[
+        line("a", SALE_START, 80, discount_ghs=Decimal(20)), *every_ordinary_week(10)])
+    assert (result.retail_discount_ghs_lift, result.retail_revenue_ghs_lift) == (
+        Decimal(20), Decimal(70))
+    assert result.break_even_margin_pct == Decimal("22.2")
+
+
+def test_a_sale_that_sold_less_than_ordinary_days_pays_at_no_margin(performance):
+    result = performance(SALE, lines=[
+        line("a", SALE_START, 4, discount_ghs=Decimal(1)), *every_ordinary_week(10)])
+    assert result.break_even_margin_pct is None
+
+
+def test_wholesale_discounts_are_left_out_of_the_break_even_margin(performance):
+    result = performance(SALE, lines=[
+        line("a", SALE_START, 80, discount_ghs=Decimal(20)),
+        line("b", SALE_START, 900, discount_ghs=Decimal(100),
+             customer_id=promotions.WHOLESALE_CUSTOMER), *every_ordinary_week(10)])
+    assert result.break_even_margin_pct == Decimal("22.2")
+
+
 def test_each_kind_of_event_is_counted(performance):
     names = ["page_view"] * 3 + ["cart_add"] * 2 + ["purchase", "wishlist"]
     result = performance(SALE, events=[(name, SALE_START, "Fashion") for name in names])

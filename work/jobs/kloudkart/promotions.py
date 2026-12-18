@@ -15,7 +15,8 @@ EVENT_MEASURES = {
     "cart_adds": "event_type = 'cart_add'",
     "purchases": "event_type = 'purchase'",
 }
-ORDER_MEASURES = ["orders", "revenue_ghs", "retail_orders", "retail_revenue_ghs"]
+ORDER_MEASURES = ["orders", "revenue_ghs", "retail_orders", "retail_revenue_ghs",
+                  "retail_discount_ghs"]
 COMPARED_MEASURES = [*EVENT_MEASURES, *ORDER_MEASURES]
 WINDOW = ["promo_code", "window_start"]
 
@@ -88,6 +89,7 @@ def total_orders(order_lines: DataFrame, windows: DataFrame) -> DataFrame:
         F.sum("revenue_ghs").alias("revenue_ghs"),
         F.count_distinct(F.when(retail, F.col("order_id"))).alias("retail_orders"),
         F.sum(F.when(retail, F.col("revenue_ghs"))).alias("retail_revenue_ghs"),
+        F.sum(F.when(retail, F.col("discount_ghs"))).alias("retail_discount_ghs"),
         F.sum("discount_ghs").alias("discount_given_ghs"),
         F.sum(F.when(F.col("status") == "pending", F.col("revenue_ghs")))
         .alias("pending_revenue_ghs"))
@@ -114,6 +116,20 @@ def lift_columns(measure: str) -> list[Column]:
             percent.alias(f"{measure}_lift_pct")]
 
 
+def break_even_margin() -> Column:
+    """The lowest margin at which the extra sales paid for the extra discount (improvement.md).
+
+    Margin is profit as a share of the list price, which is what lines are sold at
+    before discount. With margin m, the promotion's extra profit is m times its extra
+    sales before discount, less its extra discount. Empty when it brought no extra
+    sales, because then no margin is high enough.
+    """
+    extra_discount = F.col("retail_discount_ghs_lift")
+    extra_sales = F.col("retail_revenue_ghs_lift") + extra_discount
+    return (F.when(extra_sales > 0, F.round(100 * extra_discount / extra_sales, 1))
+            .cast("decimal(10, 1)").alias("break_even_margin_pct"))
+
+
 def compare_with_ordinary_days(measured: DataFrame, promotions: DataFrame) -> DataFrame:
     """One row per promotion: its own totals, the typical ordinary day's, and the lift."""
     ordinary = (measured.filter("NOT is_promotion").groupBy("promo_code")
@@ -129,4 +145,5 @@ def compare_with_ordinary_days(measured: DataFrame, promotions: DataFrame) -> Da
                     F.col("discount_given_ghs").cast("decimal(16, 2)")
                     .alias("discount_given_ghs"),
                     F.col("pending_revenue_ghs").cast("decimal(16, 2)")
-                    .alias("pending_revenue_ghs")))
+                    .alias("pending_revenue_ghs"))
+            .select("*", break_even_margin()))
